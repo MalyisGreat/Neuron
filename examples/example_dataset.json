@@ -1,0 +1,29 @@
+{
+  "cell_id": "example_cell",
+  "source": "json",
+  "metadata": {
+    "description": "Minimal schema example for hh_family_inference."
+  },
+  "sweeps": [
+    {
+      "protocol_id": "depolarizing_train",
+      "dt_ms": 0.1,
+      "current_units": "uA_per_cm2",
+      "current": [0.0, 0.0, 3.0, 3.0, 0.0],
+      "voltage_mV": [-65.0, -65.0, -55.0, -40.0, -60.0],
+      "holdout": false,
+      "tags": ["depolarizing"],
+      "recording_site": "soma"
+    },
+    {
+      "protocol_id": "hyperpolarizing_holdout",
+      "dt_ms": 0.1,
+      "current_units": "uA_per_cm2",
+      "current": [0.0, 0.0, -2.0, -2.0, 0.0],
+      "voltage_mV": [-65.0, -65.0, -70.0, -68.0, -64.0],
+      "holdout": true,
+      "tags": ["hyperpolarizing"],
+      "recording_site": "soma"
+    }
+  ]
+}

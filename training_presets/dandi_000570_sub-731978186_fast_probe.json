@@ -1,0 +1,45 @@
+{
+  "name": "dandi_000570_sub-731978186_fast_probe",
+  "description": "Lower-budget first-pass probe for the best unexplored local public-source-scan candidate from DANDI 000570.",
+  "output_root": "runs/source_probes/dandi_000570_sub-731978186_fast_probe",
+  "benchmarks": [],
+  "include_tests": false,
+  "fit": {
+    "population_size": 4,
+    "refine_starts": 1,
+    "coordinate_rounds": 1,
+    "gradient_steps": 0,
+    "learning_rate": 0.08,
+    "loss_weights": {
+      "waveform": 1.0,
+      "spike_timing": 2.0,
+      "feature": 4.0,
+      "subthreshold": 0.75,
+      "derivative": 0.0,
+      "alignment": 0.0,
+      "sparsity": 1.0
+    },
+    "seed": 0
+  },
+  "shortlist_size": 4,
+  "retrieval_diversity_bonus": 0.25,
+  "top_k": 3,
+  "dandi_dandiset_id": "000570",
+  "dandi_version": "0.230706.1630",
+  "dandi_asset_path": "sub-731978186/sub-731978186_ses-732044941_icephys.nwb",
+  "dandi_max_size_bytes": 50000000,
+  "nwb_sweep_numbers": [
+    21,
+    4,
+    14,
+    15
+  ],
+  "nwb_holdout_protocol_ids": [
+    "14"
+  ],
+  "nwb_max_sweeps": null,
+  "nwb_downsample_factor": 10,
+  "nwb_current_scale": 0.01,
+  "nwb_auto_holdout_count": 0,
+  "modeldb_query": null
+}

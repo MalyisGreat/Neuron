@@ -1,0 +1,37 @@
+{
+  "default_threshold_pct": 5.0,
+  "metrics": {
+    "overall.synthetic.top1_accuracy": {
+      "direction": "higher_is_better",
+      "threshold_pct": 0.5
+    },
+    "overall.synthetic.mean_holdout_loss": {
+      "direction": "lower_is_better",
+      "threshold_pct": 1.0
+    },
+    "overall.real.mean_holdout_loss": {
+      "direction": "lower_is_better",
+      "threshold_pct": 5.0
+    },
+    "overall.real.mean_confidence_score": {
+      "direction": "higher_is_better",
+      "threshold_pct": 2.0
+    },
+    "overall.leakage.pass_rate": {
+      "direction": "higher_is_better",
+      "threshold_pct": 0.1
+    },
+    "overall.total_pipeline_runtime_s": {
+      "direction": "lower_is_better",
+      "threshold_pct": 10.0
+    },
+    "scenario.public_dandi_ready_cell.mean_holdout_loss": {
+      "direction": "lower_is_better",
+      "threshold_pct": 5.0
+    },
+    "scenario.public_dandi_hard_cell.mean_holdout_loss": {
+      "direction": "lower_is_better",
+      "threshold_pct": 5.0
+    }
+  }
+}

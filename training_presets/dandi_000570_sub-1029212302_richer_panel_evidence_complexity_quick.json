@@ -1,0 +1,52 @@
+{
+  "name": "dandi_000570_sub-1029212302_richer_panel_evidence_complexity_quick",
+  "description": "Ready-cell richer-panel run with passive seeding and evidence-aware complexity scoring enabled for training-only family selection.",
+  "output_root": "runs/experimental_training/dandi_000570_sub-1029212302_richer_panel_evidence_complexity_quick",
+  "benchmarks": [],
+  "include_tests": false,
+  "fit": {
+    "population_size": 8,
+    "refine_starts": 3,
+    "coordinate_rounds": 1,
+    "gradient_steps": 0,
+    "learning_rate": 0.08,
+    "internal_validation_weight": 0.75,
+    "use_passive_seed": true,
+    "complexity_penalty_base": 0.05,
+    "evidence_complexity_discount": 0.65,
+    "loss_weights": {
+      "waveform": 1.0,
+      "spike_timing": 2.0,
+      "feature": 4.0,
+      "subthreshold": 0.75,
+      "derivative": 0.0,
+      "alignment": 0.0,
+      "sparsity": 1.0
+    },
+    "seed": 0
+  },
+  "adaptive_refit_top_n": 0,
+  "shortlist_size": 7,
+  "top_k": 4,
+  "dandi_dandiset_id": "000570",
+  "dandi_version": "0.230706.1630",
+  "dandi_asset_path": "sub-1029212302/sub-1029212302_ses-1030953959_icephys.nwb",
+  "dandi_max_size_bytes": 50000000,
+  "nwb_sweep_numbers": [
+    11,
+    17,
+    23,
+    35,
+    36,
+    44,
+    37
+  ],
+  "nwb_holdout_protocol_ids": [
+    "37"
+  ],
+  "nwb_max_sweeps": null,
+  "nwb_downsample_factor": 10,
+  "nwb_current_scale": 0.012,
+  "nwb_auto_holdout_count": 0,
+  "modeldb_query": null
+}

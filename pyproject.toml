@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hh-family-inference"
+version = "0.1.0"
+description = "Uncertainty-aware Hodgkin-Huxley family inference from current-clamp recordings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Josh / Codex" }
+]
+dependencies = [
+  "matplotlib>=3.8",
+  "numpy>=2.0",
+  "torch>=2.5",
+]
+
+[project.optional-dependencies]
+nwb = ["pynwb"]
+allen = ["allensdk"]
+neuron = ["neuron"]
+analysis = ["efel", "ipfx", "bluepyopt", "sbi"]
+jax = ["jax", "jaxlib", "jaxley"]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+hh-family-infer = "hh_family_inference.cli:main"
+hh-family-complete-run = "hh_family_inference.complete_run:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
