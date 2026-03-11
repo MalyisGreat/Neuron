@@ -1,0 +1,100 @@
+{
+  "families": [
+    {
+      "rank": 1,
+      "motif_id": "classic_spiker",
+      "train_total_loss": 0.04488076923076923,
+      "holdout_total_loss": 0.04315,
+      "generalization_gap": 0.0,
+      "retrieval_score": 1.7146816043009871,
+      "ranking_score": 0.07983942307692307,
+      "complexity_penalty": 0.0,
+      "complexity_support_score": 0.0,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.0,
+        "adaptation": 0.0,
+        "bursting": 0.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.45454545454545453,
+        "kdr": 0.26956521739130435,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "high",
+      "support_score": 1.0
+    },
+    {
+      "rank": 2,
+      "motif_id": "rebound_spiker__pruned__ca_t",
+      "train_total_loss": 0.04488076923076923,
+      "holdout_total_loss": 0.04315,
+      "generalization_gap": 0.0,
+      "retrieval_score": 4.84295001280688,
+      "ranking_score": 0.2798394230769231,
+      "complexity_penalty": 0.0,
+      "complexity_support_score": 0.0,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.0,
+        "adaptation": 0.0,
+        "bursting": 0.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.45454545454545453,
+        "kdr": 0.26956521739130435,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "high",
+      "support_score": 1.0
+    },
+    {
+      "rank": 3,
+      "motif_id": "adapting_spiker__pruned__m",
+      "train_total_loss": 0.04488076923076923,
+      "holdout_total_loss": 0.04315,
+      "generalization_gap": 0.0,
+      "retrieval_score": 0.727818108551934,
+      "ranking_score": 0.2798394230769231,
+      "complexity_penalty": 0.0,
+      "complexity_support_score": 0.0,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.0,
+        "adaptation": 0.0,
+        "bursting": 0.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.45454545454545453,
+        "kdr": 0.26956521739130435,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "high",
+      "support_score": 1.0
+    }
+  ]
+}

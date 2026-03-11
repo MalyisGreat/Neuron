@@ -228,7 +228,8 @@ class FamilyInferencePipeline:
         retained_best: dict[tuple[str, ...], FittedMotifFamily] = {}
         collapsed: list[dict[str, Any]] = []
         for family in fitted:
-            signature = tuple(family.retained_channels)
+            parameter_signature = tuple(sorted(family.best_parameters))
+            signature = (*family.retained_channels, *parameter_signature)
             existing = retained_best.get(signature)
             if existing is None:
                 retained_best[signature] = family

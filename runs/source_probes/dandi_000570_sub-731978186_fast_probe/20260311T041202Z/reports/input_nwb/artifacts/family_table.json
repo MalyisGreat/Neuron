@@ -1,0 +1,108 @@
+{
+  "families": [
+    {
+      "rank": 1,
+      "motif_id": "adapting_spiker",
+      "train_total_loss": 279.3749103255736,
+      "holdout_total_loss": 363.15279429238757,
+      "generalization_gap": 83.77788396681399,
+      "retrieval_score": 2.745557117102839,
+      "ranking_score": 543.4072303551325,
+      "complexity_penalty": 0.05,
+      "complexity_support_score": 0.4381917671931346,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.75,
+        "adaptation": 0.4381917671931346,
+        "bursting": 1.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "m",
+        "leak"
+      ],
+      "pruned_channels": [
+        "m"
+      ],
+      "channel_support": {
+        "na_fast": 0.10893427402805694,
+        "kdr": 0.34055062885009263,
+        "m": 0.0922162164227622,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "moderate",
+      "support_score": 0.7
+    },
+    {
+      "rank": 2,
+      "motif_id": "rebound_spiker",
+      "train_total_loss": 278.2596528477781,
+      "holdout_total_loss": 353.5698134327246,
+      "generalization_gap": 75.31016058494646,
+      "retrieval_score": 1.8382329462085478,
+      "ranking_score": 544.5392159603654,
+      "complexity_penalty": 0.05,
+      "complexity_support_score": 0.75,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.75,
+        "adaptation": 0.4381917671931346,
+        "bursting": 1.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "ca_t",
+        "leak"
+      ],
+      "pruned_channels": [
+        "ca_t"
+      ],
+      "channel_support": {
+        "na_fast": 0.20215543595187493,
+        "kdr": 0.09795509621719307,
+        "ca_t": 0.1498583097182864,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "moderate",
+      "support_score": 0.7
+    },
+    {
+      "rank": 3,
+      "motif_id": "classic_spiker",
+      "train_total_loss": 287.27985601671315,
+      "holdout_total_loss": 369.0937108243335,
+      "generalization_gap": 81.81385480762037,
+      "retrieval_score": 3.2974069647780238,
+      "ranking_score": 561.6647816741979,
+      "complexity_penalty": 0.0,
+      "complexity_support_score": 0.0,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.0,
+        "adaptation": 0.0,
+        "bursting": 0.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.20215543595187493,
+        "kdr": 0.09795509621719307,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "moderate",
+      "support_score": 0.7
+    }
+  ]
+}

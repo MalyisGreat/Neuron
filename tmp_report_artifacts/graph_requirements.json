@@ -1,0 +1,74 @@
+[
+  {
+    "id": "protocol_overview",
+    "title": "Protocol Overview",
+    "purpose": "Show the stimulus family, amplitude range, and held-out coverage that determine identifiability.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\protocol_overview.png"
+  },
+  {
+    "id": "trace_overlays",
+    "title": "Observed vs Predicted Traces",
+    "purpose": "Overlay observed and predicted voltages across sweeps for the ranked families.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\trace_overlays.png"
+  },
+  {
+    "id": "heldout_trace_overlays",
+    "title": "Held-out Trace Overlays",
+    "purpose": "Show whether the top family generalizes beyond the training sweeps.",
+    "status": "required_if_holdout",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\heldout_trace_overlays.png"
+  },
+  {
+    "id": "residuals",
+    "title": "Residual Traces",
+    "purpose": "Reveal structured voltage mismatches that a scalar loss can hide.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\residuals.png"
+  },
+  {
+    "id": "feature_comparison",
+    "title": "Feature Comparison",
+    "purpose": "Compare the voltage-trace features that drive e-feature and spike-train validation.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\feature_comparison.png"
+  },
+  {
+    "id": "family_ranking",
+    "title": "Family Ranking",
+    "purpose": "Show the train vs held-out tradeoff for the ranked HH family, not just the top winner.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\family_ranking.png"
+  },
+  {
+    "id": "parameter_uncertainty",
+    "title": "Parameter Uncertainty",
+    "purpose": "Expose posterior intervals relative to parameter bounds instead of hiding uncertainty behind a point estimate.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\parameter_uncertainty.png"
+  },
+  {
+    "id": "channel_support",
+    "title": "Channel Support",
+    "purpose": "Show retained, weak, and pruned channels explicitly for staged channel selection.",
+    "status": "required",
+    "generated": true,
+    "file": "E:\\DEVNEW\\Neuron\\tmp_report_artifacts\\channel_support.png"
+  },
+  {
+    "id": "posterior_pairplot",
+    "title": "Posterior Pair Plot",
+    "purpose": "Inspect posterior dependence between conductances once a richer posterior stage is enabled.",
+    "status": "saved_raw_only",
+    "generated": false,
+    "file": ""
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "candidate_count": 5,
+  "figures": {
+    "dynamic_range": "E:\\DEVNEW\\Neuron\\runs\\public_source_scan_real\\20260310T230302Z\\figures\\dynamic_range.png",
+    "source_priority": "E:\\DEVNEW\\Neuron\\runs\\public_source_scan_real\\20260310T230302Z\\figures\\source_priority.png"
+  },
+  "run_dir": "E:\\DEVNEW\\Neuron\\runs\\public_source_scan_real\\20260310T230302Z",
+  "scan_root": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630",
+  "summary_json": "E:\\DEVNEW\\Neuron\\runs\\public_source_scan_real\\20260310T230302Z\\summary.json",
+  "summary_markdown": "E:\\DEVNEW\\Neuron\\runs\\public_source_scan_real\\20260310T230302Z\\summary.md",
+  "table_csv": "E:\\DEVNEW\\Neuron\\runs\\public_source_scan_real\\20260310T230302Z\\source_table.csv",
+  "top_candidates": [
+    {
+      "dynamic_range_current": 2109.999946,
+      "holdout_sweeps": 1,
+      "mean_adaptation_ratio": 0.42712,
+      "mean_first_spike_latency_ms": 3942.2,
+      "mean_rebound_spike_count": 0.666667,
+      "mean_spike_count": 10.0,
+      "nwb_path": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630\\sub-685740095\\sub-685740095_ses-685814154_icephys.nwb",
+      "paired_sweep_count": 21,
+      "protocol_adequacy": 0.8,
+      "recommendations": [
+        "Add a ramp protocol to probe threshold and adaptation smoothly.",
+        "Add a noisy or dynamically rich current injection for stronger identifiability."
+      ],
+      "recommended_holdout_sweep_numbers": [
+        17
+      ],
+      "recommended_sweep_numbers": [
+        4,
+        5,
+        17,
+        23
+      ],
+      "scan_score": 0.8425,
+      "score_components": {
+        "adequacy": 0.44,
+        "dynamic_range": 0.25,
+        "paired_sweeps": 0.0525,
+        "spike_count": 0.1
+      },
+      "subject_id": "sub-685740095",
+      "train_sweeps": 3,
+      "warnings": []
+    },
+    {
+      "dynamic_range_current": 2109.999946,
+      "holdout_sweeps": 1,
+      "mean_adaptation_ratio": 1.009391,
+      "mean_first_spike_latency_ms": 1041.1,
+      "mean_rebound_spike_count": 0.0,
+      "mean_spike_count": 11.666667,
+      "nwb_path": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630\\sub-665691251\\sub-665691251_ses-665718232_icephys.nwb",
+      "paired_sweep_count": 19,
+      "protocol_adequacy": 0.8,
+      "recommendations": [
+        "Add a ramp protocol to probe threshold and adaptation smoothly.",
+        "Add a noisy or dynamically rich current injection for stronger identifiability."
+      ],
+      "recommended_holdout_sweep_numbers": [
+        4
+      ],
+      "recommended_sweep_numbers": [
+        4,
+        5,
+        10,
+        15
+      ],
+      "scan_score": 0.8375,
+      "score_components": {
+        "adequacy": 0.44,
+        "dynamic_range": 0.25,
+        "paired_sweeps": 0.0475,
+        "spike_count": 0.1
+      },
+      "subject_id": "sub-665691251",
+      "train_sweeps": 3,
+      "warnings": []
+    },
+    {
+      "dynamic_range_current": 2199.999946,
+      "holdout_sweeps": 1,
+      "mean_adaptation_ratio": 1.092626,
+      "mean_first_spike_latency_ms": 91.4,
+      "mean_rebound_spike_count": 0.0,
+      "mean_spike_count": 8.0,
+      "nwb_path": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630\\sub-731978186\\sub-731978186_ses-732044941_icephys.nwb",
+      "paired_sweep_count": 18,
+      "protocol_adequacy": 0.8,
+      "recommendations": [
+        "Add a ramp protocol to probe threshold and adaptation smoothly.",
+        "Add a noisy or dynamically rich current injection for stronger identifiability."
+      ],
+      "recommended_holdout_sweep_numbers": [
+        14
+      ],
+      "recommended_sweep_numbers": [
+        21,
+        4,
+        14,
+        15
+      ],
+      "scan_score": 0.835,
+      "score_components": {
+        "adequacy": 0.44,
+        "dynamic_range": 0.25,
+        "paired_sweeps": 0.045,
+        "spike_count": 0.1
+      },
+      "subject_id": "sub-731978186",
+      "train_sweeps": 3,
+      "warnings": []
+    }
+  ]
+}

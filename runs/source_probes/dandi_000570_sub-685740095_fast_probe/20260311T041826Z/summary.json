@@ -1,0 +1,37 @@
+{
+  "run_dir": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z",
+  "python_executable": "C:\\Users\\joshj\\miniconda3\\python.exe",
+  "doctor_path": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\doctor.json",
+  "run_log": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\run.log",
+  "events_log": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\events.jsonl",
+  "verification": null,
+  "benchmark_reports": [],
+  "dataset_reports": {
+    "input_nwb": {
+      "dataset_id": "sub-685740095_ses-685814154_icephys",
+      "json": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\reports\\input_nwb\\report.json",
+      "markdown": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\reports\\input_nwb\\report.md",
+      "dataset_split": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\reports\\input_nwb\\dataset_split.json",
+      "artifacts_dir": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\reports\\input_nwb\\artifacts",
+      "top_family": "delayed_rebound_burster__pruned__ca_t_ka",
+      "holdout_loss": 444.27554017186054
+    }
+  },
+  "benchmark_metrics_path": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\benchmarks\\latest-metrics.json",
+  "benchmark_figures": {
+    "benchmark_summary": "E:\\DEVNEW\\Neuron\\runs\\source_probes\\dandi_000570_sub-685740095_fast_probe\\20260311T041826Z\\benchmarks\\benchmark_summary.png"
+  },
+  "manifests": {
+    "dandi": {
+      "source": "dandi",
+      "dandiset_id": "000570",
+      "version": "0.230706.1630",
+      "asset_id": "b7f0e6cf-3e40-4809-92b0-639248c27488",
+      "path": "sub-685740095/sub-685740095_ses-685814154_icephys.nwb",
+      "size": 14284553,
+      "api_url": "https://api.dandiarchive.org/api/assets/b7f0e6cf-3e40-4809-92b0-639248c27488/",
+      "download_url": "https://api.dandiarchive.org/api/assets/b7f0e6cf-3e40-4809-92b0-639248c27488/download/",
+      "local_path": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630\\sub-685740095\\sub-685740095_ses-685814154_icephys.nwb"
+    }
+  }
+}

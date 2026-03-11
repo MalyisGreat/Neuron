@@ -1,0 +1,139 @@
+{
+  "top_family": "delayed_rebound_burster",
+  "parameters": [
+    {
+      "name": "gbar_na_fast_soma",
+      "lower_bound": 20.0,
+      "upper_bound": 240.0,
+      "best_value": 40.02258674360756,
+      "posterior_low": 40.02258674360756,
+      "posterior_high": 40.02258674360756,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_kdr_soma",
+      "lower_bound": 5.0,
+      "upper_bound": 120.0,
+      "best_value": 25.226844746786824,
+      "posterior_low": 25.226844746786824,
+      "posterior_high": 25.226844746786824,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_leak_soma",
+      "lower_bound": 0.05,
+      "upper_bound": 1.5,
+      "best_value": 0.7228529661172811,
+      "posterior_low": 0.7228529661172811,
+      "posterior_high": 0.7228529661172811,
+      "weakly_constrained": false
+    },
+    {
+      "name": "e_leak_mV",
+      "lower_bound": -80.0,
+      "upper_bound": -45.0,
+      "best_value": -56.70309044239822,
+      "posterior_low": -56.70309044239822,
+      "posterior_high": -56.70309044239822,
+      "weakly_constrained": false
+    },
+    {
+      "name": "cm_uF_cm2",
+      "lower_bound": 0.5,
+      "upper_bound": 2.0,
+      "best_value": 0.5,
+      "posterior_low": 0.5,
+      "posterior_high": 0.5,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_m_soma",
+      "lower_bound": 0.001,
+      "upper_bound": 2.0,
+      "best_value": 0.49220934769029556,
+      "posterior_low": 0.49220934769029556,
+      "posterior_high": 0.49220934769029556,
+      "weakly_constrained": false
+    },
+    {
+      "name": "tau_scale_m",
+      "lower_bound": 0.5,
+      "upper_bound": 2.5,
+      "best_value": 2.078576879457181,
+      "posterior_low": 2.078576879457181,
+      "posterior_high": 2.078576879457181,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_ka_soma",
+      "lower_bound": 0.001,
+      "upper_bound": 25.0,
+      "best_value": 0.2653182740408103,
+      "posterior_low": 0.2653182740408103,
+      "posterior_high": 0.2653182740408103,
+      "weakly_constrained": false
+    },
+    {
+      "name": "tau_scale_ka",
+      "lower_bound": 0.5,
+      "upper_bound": 8.0,
+      "best_value": 0.7532098931594584,
+      "posterior_low": 0.7532098931594584,
+      "posterior_high": 0.7532098931594584,
+      "weakly_constrained": false
+    },
+    {
+      "name": "vshift_ka_mV",
+      "lower_bound": -15.0,
+      "upper_bound": 15.0,
+      "best_value": -14.698121301780386,
+      "posterior_low": -14.698121301780386,
+      "posterior_high": -14.698121301780386,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_ca_t_soma",
+      "lower_bound": 0.001,
+      "upper_bound": 6.0,
+      "best_value": 0.09580954649021146,
+      "posterior_low": 0.09580954649021146,
+      "posterior_high": 0.09580954649021146,
+      "weakly_constrained": false
+    },
+    {
+      "name": "tau_scale_ca_t",
+      "lower_bound": 0.5,
+      "upper_bound": 2.5,
+      "best_value": 1.7876167131370932,
+      "posterior_low": 1.7876167131370932,
+      "posterior_high": 1.7876167131370932,
+      "weakly_constrained": false
+    },
+    {
+      "name": "vshift_ca_t_mV",
+      "lower_bound": -10.0,
+      "upper_bound": 10.0,
+      "best_value": 8.423620110606043,
+      "posterior_low": 8.423620110606043,
+      "posterior_high": 8.423620110606043,
+      "weakly_constrained": false
+    }
+  ],
+  "posterior_samples": [
+    {
+      "gbar_na_fast_soma": 40.02258674360756,
+      "gbar_kdr_soma": 25.226844746786824,
+      "gbar_leak_soma": 0.7228529661172811,
+      "e_leak_mV": -56.70309044239822,
+      "cm_uF_cm2": 0.5,
+      "gbar_m_soma": 0.49220934769029556,
+      "tau_scale_m": 2.078576879457181,
+      "gbar_ka_soma": 0.2653182740408103,
+      "tau_scale_ka": 0.7532098931594584,
+      "vshift_ka_mV": -14.698121301780386,
+      "gbar_ca_t_soma": 0.09580954649021146,
+      "tau_scale_ca_t": 1.7876167131370932,
+      "vshift_ca_t_mV": 8.423620110606043
+    }
+  ]
+}

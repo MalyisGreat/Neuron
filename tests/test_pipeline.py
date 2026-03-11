@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+import json
 from pathlib import Path
 import numpy as np
 from types import SimpleNamespace
@@ -24,7 +25,7 @@ from hh_family_inference.calibration import calibrate_nwb_current_scale
 from hh_family_inference.cli import main as cli_main
 from hh_family_inference.complete_run import CompleteRunConfig, _build_escalation_config, run_complete_workflow
 from hh_family_inference.diagnostics import build_doctor_report
-from hh_family_inference.features import extract_sweep_features
+from hh_family_inference.features import extract_dataset_features, extract_sweep_features
 from hh_family_inference.fitting import FitConfig, MotifFamilyFitter, _motif_evidence_support, _passive_seed_is_reliable
 from hh_family_inference.ir import DatasetBundle, StimulusProtocol, SweepRecording
 from hh_family_inference.library import build_curated_library
@@ -231,6 +232,22 @@ def test_json_dataset_adapter_loads_example() -> None:
     assert dataset.cell_id == "example_cell"
     assert len(dataset.sweeps) == 2
     assert dataset.holdout_sweeps()[0].protocol.protocol_id == "hyperpolarizing_holdout"
+
+
+def test_dataset_bundle_assigns_unique_sweep_ids_for_repeats() -> None:
+    current = np.zeros(8)
+    voltage = np.full(8, -65.0)
+    dataset = DatasetBundle(
+        cell_id="repeat_cell",
+        sweeps=(
+            SweepRecording(protocol=StimulusProtocol(protocol_id="step", current=current, dt_ms=0.1), voltage_mV=voltage),
+            SweepRecording(protocol=StimulusProtocol(protocol_id="step", current=current, dt_ms=0.1), voltage_mV=voltage),
+        ),
+    )
+    assert dataset.sweeps[0].sweep_id == "step__rep1"
+    assert dataset.sweeps[1].sweep_id == "step__rep2"
+    features = extract_dataset_features(dataset)
+    assert set(features.per_sweep) == {"step__rep1", "step__rep2"}
 
 
 def test_protocol_assessment_warns_on_missing_holdout() -> None:
@@ -527,6 +544,36 @@ def test_motif_evidence_support_detects_delay_rebound_and_adaptation() -> None:
     assert support["adaptation"] >= 0.0
 
 
+def test_extract_sweep_features_treats_hyperpolarizing_rebound_spikes_as_rebound_only() -> None:
+    dt_ms = 0.1
+    current = np.zeros(1200)
+    current[100:700] = -2.0
+    voltage = np.full(1200, -65.0)
+    voltage[100:700] = -74.0
+    voltage[740:745] = np.array([-55.0, -20.0, 25.0, -10.0, -62.0])
+    sweep = SweepRecording(
+        protocol=StimulusProtocol(protocol_id="hyper_only", current=current, dt_ms=dt_ms, tags=("hyperpolarizing",)),
+        voltage_mV=voltage,
+    )
+    features = extract_sweep_features(sweep)
+    assert features.spike_count == 0.0
+    assert features.rebound_spike_count >= 1.0
+
+
+def test_simulation_cache_keys_include_full_current_waveform() -> None:
+    backend = TorchHHBackend()
+    fitter = MotifFamilyFitter(backend, FitConfig(population_size=1, refine_starts=1, coordinate_rounds=0, gradient_steps=0))
+    motif = next(item for item in build_curated_library() if item.motif_id == "classic_spiker")
+    protocol_a = StimulusProtocol(protocol_id="same_summary", current=np.array([0.0, 2.0, 0.0, 2.0]), dt_ms=0.1)
+    protocol_b = StimulusProtocol(protocol_id="same_summary", current=np.array([2.0, 0.0, 2.0, 0.0]), dt_ms=0.1)
+    model_ir = motif.build_ir((protocol_a, protocol_b))
+    parameters = {spec.name: spec.default for spec in model_ir.parameters}
+    parameter_key = tuple(sorted((name, round(float(value), 10)) for name, value in parameters.items()))
+    fitter._cached_voltage(model_ir, parameter_key, parameters, protocol_a)
+    fitter._cached_voltage(model_ir, parameter_key, parameters, protocol_b)
+    assert len(fitter._simulation_cache) == 2
+
+
 def test_pipeline_exposes_complexity_metrics() -> None:
     backend = TorchHHBackend()
     case = BenchmarkFactory().build("rebound_burster", backend)
@@ -727,6 +774,19 @@ def test_load_complete_run_preset_parses_new_public_source_probe() -> None:
     assert preset.nwb_current_scale_grid == (0.006, 0.008, 0.01, 0.012, 0.014)
 
 
+def test_load_complete_run_preset_parses_scan_ready_public_panel_config() -> None:
+    preset = load_complete_run_preset(
+        Path(__file__).resolve().parents[1] / "training_presets" / "dandi_000570_sub-643488707_scan_ready.json"
+    )
+    assert preset.nwb_sweep_numbers == (4, 5, 8, 14)
+    assert preset.nwb_holdout_protocol_ids == ("4",)
+    assert preset.fit.search_generations == 4
+    assert preset.fit.elite_fraction == 0.5
+    assert preset.fit.use_passive_seed is True
+    assert preset.fit.loss_weights.pathology == 1.5
+    assert preset.retrieval_diversity_bonus == 0.25
+
+
 def test_load_complete_run_preset_parses_ready_richer_panel_passive() -> None:
     preset = load_complete_run_preset(
         Path(__file__).resolve().parents[1] / "training_presets" / "dandi_000570_sub-1029212302_richer_panel_passive.json"
@@ -917,6 +977,14 @@ def test_long_benchmark_writes_graph_ready_bundle(tmp_path: Path) -> None:
     assert (run_dir / "figures" / "mean_holdout_loss.png").exists()
 
 
+def test_default_long_benchmark_scenarios_include_real_public_panel() -> None:
+    scenario_ids = {item.scenario_id for item in default_long_benchmark_scenarios()}
+    assert "public_dandi_scan_refresh_cell" in scenario_ids
+    assert "public_dandi_top_scan_cell" in scenario_ids
+    assert "public_dandi_fast_spiker_cell" in scenario_ids
+    assert "public_dandi_balanced_spiker_cell" in scenario_ids
+
+
 def test_public_source_scan_writes_ranked_bundle(tmp_path: Path, monkeypatch) -> None:
     scan_root = tmp_path / "real_data"
     first = scan_root / "sub-100" / "sub-100_session.nwb"
@@ -986,3 +1054,80 @@ def test_public_source_scan_writes_ranked_bundle(tmp_path: Path, monkeypatch) ->
     assert Path(summary["figures"]["source_priority"]).exists()
     assert "sub-200" in table
     assert summary["top_candidates"][0]["subject_id"] == "sub-200"
+
+
+def test_public_source_scan_exports_scan_ready_presets(tmp_path: Path, monkeypatch) -> None:
+    scan_root = tmp_path / "real_data" / "dandi_000570" / "0.230706.1630"
+    first = scan_root / "sub-100" / "sub-100_session.nwb"
+    second = scan_root / "sub-200" / "sub-200_session.nwb"
+    first.parent.mkdir(parents=True)
+    second.parent.mkdir(parents=True)
+    first.write_text("", encoding="utf-8")
+    second.write_text("", encoding="utf-8")
+
+    def fake_inspect_dataset(self, path, max_sweeps=None, include_non_current_clamp=False):
+        paired = 12 if "sub-100" in str(path) else 30
+        return {
+            "paired_sweep_count": paired,
+            "recommended_sweep_numbers": [1, 2],
+            "recommended_holdout_sweep_numbers": [2],
+            "sweeps": [],
+        }
+
+    def fake_load_dataset(
+        self,
+        path,
+        *,
+        sweep_numbers=None,
+        holdout_protocol_ids=(),
+        downsample_factor=1,
+        current_scale=1.0,
+        auto_holdout_count=0,
+        **kwargs,
+    ):
+        amplitude = 400.0 if "sub-100" in str(path) else 1400.0
+        train_protocol = StimulusProtocol(
+            protocol_id="sweep_1",
+            current=np.array([-amplitude, 0.0, 0.0, 0.0]),
+            dt_ms=0.1,
+            holdout=False,
+            tags=("nwb", "current_clamp", "hyperpolarizing"),
+        )
+        holdout_protocol = StimulusProtocol(
+            protocol_id="sweep_2",
+            current=np.array([0.0, amplitude, amplitude, 0.0]),
+            dt_ms=0.1,
+            holdout=True,
+            tags=("nwb", "current_clamp", "depolarizing"),
+        )
+        return DatasetBundle(
+            cell_id=Path(path).parent.name,
+            sweeps=(
+                SweepRecording(protocol=train_protocol, voltage_mV=np.full(4, -70.0)),
+                SweepRecording(protocol=holdout_protocol, voltage_mV=np.full(4, -62.0)),
+            ),
+        )
+
+    monkeypatch.setattr(NWBAdapter, "inspect_dataset", fake_inspect_dataset)
+    monkeypatch.setattr(NWBAdapter, "load_dataset", fake_load_dataset)
+    export_dir = tmp_path / "generated_presets"
+    summary = run_public_source_scan(
+        PublicSourceScanConfig(
+            scan_root=scan_root,
+            output_root=tmp_path / "source_scan_runs",
+            max_sweeps=2,
+            downsample_factor=10,
+            export_presets_dir=export_dir,
+            export_top_k=1,
+        )
+    )
+    assert len(summary["preset_exports"]) == 1
+    preset_path = Path(summary["preset_exports"][0]["preset_path"])
+    assert preset_path.exists()
+    payload = json.loads(preset_path.read_text(encoding="utf-8"))
+    assert payload["name"] == "dandi_000570_sub-200_scan_ready"
+    assert payload["dandi_dandiset_id"] == "000570"
+    assert payload["dandi_asset_path"] == "sub-200/sub-200_session.nwb"
+    assert payload["fit"]["search_generations"] == 4
+    assert payload["fit"]["loss_weights"]["pathology"] == 1.5
+    assert (export_dir / "scan_recommended_panel.json").exists()

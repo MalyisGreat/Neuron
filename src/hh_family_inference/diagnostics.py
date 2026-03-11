@@ -63,7 +63,7 @@ def build_doctor_report(root: str | Path | None = None) -> dict[str, Any]:
     if "neuron" in missing:
         recommendations.append("Install `neuron` to compile and execute imported NMODL mechanisms and legacy bundles.")
     if "sbi" in missing:
-        recommendations.append("Install `sbi` when you are ready to replace the empirical ensemble with posterior inference.")
+        recommendations.append("Install `sbi` when you are ready to replace the empirical ensemble with calibrated posterior inference.")
     if not recommendations:
         recommendations.append("Optional dependency surface is available; the next step is exercising real NWB, Allen, and NEURON imports.")
     return {

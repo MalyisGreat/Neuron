@@ -7,10 +7,12 @@ given injected current and voltage recordings, return a ranked, uncertainty-awar
 ## What Is Implemented
 
 - A Python-centered internal representation for morphology, section groups, mechanisms, priors, protocols, and recordings
-- A working differentiable single-compartment HH reference backend in PyTorch
+- A numerically stronger single-compartment HH reference backend in PyTorch with exponential gate updates and predictor-corrector voltage integration
 - Curated motif retrieval before fitting
 - Hybrid fitting loss over waveform, spike timing, e-features, subthreshold behavior, sparsity, and external held-out evaluation
 - Ensemble-based uncertainty summaries and weak-constraint flags
+- Repeat-safe per-sweep identities so repeated protocols are not silently collapsed during fitting or reporting
+- An Allen-inspired internal spike/feature extractor that remains usable when IPFX/eFEL are unavailable
 - Protocol adequacy assessment, scientific caveats, and confidence scoring
 - Ranked improvement priorities that state what matters most next and why
 - Optional pruning-and-refit of low-evidence channels
@@ -114,6 +116,26 @@ Scan the local DANDI cache and rank public NWB sources before spending time on h
 
 ```bash
 python run_public_source_scan.py
+```
+
+Scan the local DANDI cache and export the top real candidates into reusable training presets:
+
+```bash
+python run_public_source_scan.py --export-presets-dir training_presets --export-top-k 4
+```
+
+Run the newer public-cell probes promoted from the source scan:
+
+```bash
+python run_training_preset.py --preset training_presets\\dandi_000570_sub-643488707_fast_probe.json
+python run_training_preset.py --preset training_presets\\dandi_000570_sub-685740095_fast_probe.json
+python run_training_preset.py --preset training_presets\\dandi_000570_sub-731978186_fast_probe.json
+```
+
+Run the real-cell benchmark panel only:
+
+```bash
+python run_long_benchmark.py --skip-bluepyopt-baseline --real-seed 0 --scenario public_dandi_scan_refresh_cell --scenario public_dandi_hard_cell --scenario public_dandi_top_scan_cell --scenario public_dandi_fast_spiker_cell --scenario public_dandi_balanced_spiker_cell
 ```
 
 Run a harder benchmark with more optimization:

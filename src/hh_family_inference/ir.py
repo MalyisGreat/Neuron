@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections import Counter
+from dataclasses import dataclass, field, replace
 from typing import Any, Mapping
 
 import numpy as np
@@ -63,6 +64,11 @@ class SweepRecording:
     voltage_mV: np.ndarray
     recording_site: str = "soma"
     metadata: Mapping[str, Any] = field(default_factory=dict)
+    sweep_id: str | None = None
+
+    @property
+    def key(self) -> str:
+        return self.sweep_id or self.protocol.protocol_id
 
 
 @dataclass(frozen=True)
@@ -71,6 +77,11 @@ class DatasetBundle:
     sweeps: tuple[SweepRecording, ...]
     source: str = "synthetic"
     metadata: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        normalized = _normalize_sweep_ids(self.sweeps)
+        if any(left.sweep_id != right.sweep_id for left, right in zip(normalized, self.sweeps)):
+            object.__setattr__(self, "sweeps", normalized)
 
     def training_sweeps(self) -> tuple[SweepRecording, ...]:
         return tuple(sweep for sweep in self.sweeps if not sweep.protocol.holdout)
@@ -156,3 +167,30 @@ def json_ready(value: Any) -> Any:
     if hasattr(value, "__dataclass_fields__"):
         return {name: json_ready(getattr(value, name)) for name in value.__dataclass_fields__}
     return value
+
+
+def _normalize_sweep_ids(sweeps: tuple[SweepRecording, ...]) -> tuple[SweepRecording, ...]:
+    if not sweeps:
+        return sweeps
+    base_ids = []
+    for sweep in sweeps:
+        base_ids.append(
+            str(
+                sweep.sweep_id
+                or sweep.metadata.get("sweep_id")
+                or sweep.protocol.metadata.get("sweep_id")
+                or sweep.protocol.protocol_id
+            )
+        )
+    counts = Counter(base_ids)
+    seen: dict[str, int] = {}
+    normalized: list[SweepRecording] = []
+    for sweep, base_id in zip(sweeps, base_ids):
+        seen[base_id] = seen.get(base_id, 0) + 1
+        occurrence = seen[base_id]
+        unique_id = base_id if counts[base_id] == 1 else f"{base_id}__rep{occurrence}"
+        if sweep.sweep_id == unique_id:
+            normalized.append(sweep)
+            continue
+        normalized.append(replace(sweep, sweep_id=unique_id))
+    return tuple(normalized)

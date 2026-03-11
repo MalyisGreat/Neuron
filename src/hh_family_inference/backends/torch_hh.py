@@ -45,7 +45,8 @@ def _state_update(
     updated: dict[str, torch.Tensor] = {}
     for state_name, (inf, tau) in inf_tau.items():
         tau_adjusted = torch.clamp(tau * tau_scale, min=1e-3)
-        updated_value = previous[state_name] + (dt_ms / tau_adjusted) * (inf - previous[state_name])
+        decay = torch.exp(-dt_ms / tau_adjusted)
+        updated_value = inf + (previous[state_name] - inf) * decay
         updated[state_name] = torch.clamp(updated_value, min=0.0, max=1.0)
     return updated
 
@@ -177,6 +178,34 @@ def _np_current(channel_name: str, voltage: float, states: Mapping[str, float], 
     raise KeyError(channel_name)
 
 
+def _ionic_current_torch(
+    voltage: torch.Tensor,
+    active_channels: list[str],
+    states: Mapping[str, Mapping[str, torch.Tensor]],
+    leak_conductance: torch.Tensor,
+    leak_reversal: torch.Tensor,
+    parameters: Mapping[str, torch.Tensor],
+) -> torch.Tensor:
+    ionic = leak_conductance * (voltage - leak_reversal)
+    for channel_name in active_channels:
+        ionic = ionic + CHANNEL_LIBRARY[channel_name].current_fn(voltage, states[channel_name], parameters)
+    return ionic
+
+
+def _ionic_current_numpy(
+    voltage: float,
+    active_channels: list[str],
+    states: Mapping[str, Mapping[str, float]],
+    leak_conductance: float,
+    leak_reversal: float,
+    parameters: Mapping[str, float],
+) -> float:
+    ionic = leak_conductance * (voltage - leak_reversal)
+    for channel_name in active_channels:
+        ionic += _np_current(channel_name, voltage, states[channel_name], parameters)
+    return float(ionic)
+
+
 class TorchHHBackend(SimulationBackend):
     name = "torch_hh"
 
@@ -214,16 +243,34 @@ class TorchHHBackend(SimulationBackend):
 
         for index in range(1, current.shape[0]):
             v_prev = voltage[index - 1]
-            ionic = leak_conductance * (v_prev - leak_reversal)
-            for channel_name in active_channels:
-                descriptor = CHANNEL_LIBRARY[channel_name]
-                states[channel_name] = _state_update(v_prev, states[channel_name], descriptor, protocol.dt_ms, typed_parameters, channel_name)
-                ionic = ionic + descriptor.current_fn(v_prev, states[channel_name], typed_parameters)
-                if record_states:
-                    for state_name, value in states[channel_name].items():
+            predictor_states = {
+                channel_name: _state_update(v_prev, states[channel_name], CHANNEL_LIBRARY[channel_name], protocol.dt_ms, typed_parameters, channel_name)
+                for channel_name in active_channels
+            }
+            ionic_prev = _ionic_current_torch(v_prev, active_channels, states, leak_conductance, leak_reversal, typed_parameters)
+            dv_prev = (current[index - 1] - ionic_prev) / capacitance
+            v_predict = v_prev + protocol.dt_ms * dv_prev
+            midpoint_voltage = 0.5 * (v_prev + v_predict)
+            next_states = {
+                channel_name: _state_update(
+                    midpoint_voltage,
+                    states[channel_name],
+                    CHANNEL_LIBRARY[channel_name],
+                    protocol.dt_ms,
+                    typed_parameters,
+                    channel_name,
+                )
+                for channel_name in active_channels
+            }
+            ionic_next = _ionic_current_torch(v_predict, active_channels, next_states, leak_conductance, leak_reversal, typed_parameters)
+            dv_next = (current[index] - ionic_next) / capacitance
+            v_next = v_prev + 0.5 * protocol.dt_ms * (dv_prev + dv_next)
+            voltage[index] = torch.clamp(v_next, min=-120.0, max=80.0)
+            states = next_states
+            if record_states:
+                for channel_name, channel_states in states.items():
+                    for state_name, value in channel_states.items():
                         recorded_states[f"{channel_name}.{state_name}"].append(value)
-            dv = (current[index - 1] - ionic) / capacitance
-            voltage[index] = torch.clamp(v_prev + protocol.dt_ms * dv, min=-120.0, max=60.0)
 
         state_trajectories = {}
         if record_states:
@@ -245,16 +292,24 @@ class TorchHHBackend(SimulationBackend):
             states[channel_name] = {state_name: inf_tau[0] for state_name, inf_tau in initial.items()}
         for index in range(1, current.shape[0]):
             v_prev = float(voltage[index - 1])
-            ionic = leak_conductance * (v_prev - leak_reversal)
+            ionic_prev = _ionic_current_numpy(v_prev, active_channels, states, leak_conductance, leak_reversal, parameters)
+            dv_prev = (current[index - 1] - ionic_prev) / capacitance
+            v_predict = float(v_prev + protocol.dt_ms * dv_prev)
+            midpoint_voltage = 0.5 * (v_prev + v_predict)
+            next_states: dict[str, dict[str, float]] = {}
             for channel_name in active_channels:
                 tau_scale = float(parameters.get(f"tau_scale_{channel_name}", 1.0))
-                inf_tau = _np_inf_tau(channel_name, v_prev, parameters)
+                inf_tau = _np_inf_tau(channel_name, midpoint_voltage, parameters)
+                next_states[channel_name] = {}
                 for state_name, (inf, tau) in inf_tau.items():
                     tau_adjusted = max(1e-3, tau * tau_scale)
-                    updated = states[channel_name][state_name] + (protocol.dt_ms / tau_adjusted) * (inf - states[channel_name][state_name])
-                    states[channel_name][state_name] = float(np.clip(updated, 0.0, 1.0))
-                ionic += _np_current(channel_name, v_prev, states[channel_name], parameters)
-            voltage[index] = float(np.clip(v_prev + protocol.dt_ms * ((current[index - 1] - ionic) / capacitance), -120.0, 60.0))
+                    decay = float(np.exp(-protocol.dt_ms / tau_adjusted))
+                    updated = inf + (states[channel_name][state_name] - inf) * decay
+                    next_states[channel_name][state_name] = float(np.clip(updated, 0.0, 1.0))
+            ionic_next = _ionic_current_numpy(v_predict, active_channels, next_states, leak_conductance, leak_reversal, parameters)
+            dv_next = (current[index] - ionic_next) / capacitance
+            voltage[index] = float(np.clip(v_prev + 0.5 * protocol.dt_ms * (dv_prev + dv_next), -120.0, 80.0))
+            states = next_states
         return SimulationResult(
             protocol_id=protocol.protocol_id,
             voltage_mV=voltage,

@@ -1,0 +1,100 @@
+{
+  "series": [
+    {
+      "role": "target",
+      "protocol_id": "hyperpolarizing_train",
+      "time_key": "time__hyperpolarizing_train",
+      "current_key": "current__hyperpolarizing_train",
+      "voltage_key": "target_voltage__hyperpolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "hyperpolarizing_train",
+      "family_rank": 1,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank1__classic_spiker__hyperpolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "hyperpolarizing_train",
+      "family_rank": 2,
+      "motif_id": "rebound_burster",
+      "voltage_key": "pred_rank2__rebound_burster__hyperpolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "hyperpolarizing_train",
+      "family_rank": 3,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank3__adapting_spiker__hyperpolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "target",
+      "protocol_id": "depolarizing_train",
+      "time_key": "time__depolarizing_train",
+      "current_key": "current__depolarizing_train",
+      "voltage_key": "target_voltage__depolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "depolarizing_train",
+      "family_rank": 1,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank1__classic_spiker__depolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "depolarizing_train",
+      "family_rank": 2,
+      "motif_id": "rebound_burster",
+      "voltage_key": "pred_rank2__rebound_burster__depolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "depolarizing_train",
+      "family_rank": 3,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank3__adapting_spiker__depolarizing_train",
+      "holdout": false
+    },
+    {
+      "role": "target",
+      "protocol_id": "ramp_holdout",
+      "time_key": "time__ramp_holdout",
+      "current_key": "current__ramp_holdout",
+      "voltage_key": "target_voltage__ramp_holdout",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "ramp_holdout",
+      "family_rank": 1,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank1__classic_spiker__ramp_holdout",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "ramp_holdout",
+      "family_rank": 2,
+      "motif_id": "rebound_burster",
+      "voltage_key": "pred_rank2__rebound_burster__ramp_holdout",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "ramp_holdout",
+      "family_rank": 3,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank3__adapting_spiker__ramp_holdout",
+      "holdout": true
+    }
+  ]
+}

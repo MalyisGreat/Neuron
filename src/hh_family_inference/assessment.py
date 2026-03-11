@@ -126,7 +126,7 @@ def assess_family_support(
         warnings.append("Generalization gap is non-trivial; this family may be overfitting the training sweeps.")
     if not family.weakly_constrained_parameters:
         score += 0.25
-        strengths.append("Posterior intervals are tight for the retained parameter set.")
+        strengths.append("Ensemble uncertainty intervals are tight for the retained parameter set.")
     else:
         warnings.append(
             "Some parameters remain weakly constrained: " + ", ".join(family.weakly_constrained_parameters[:5])
@@ -192,7 +192,7 @@ def prioritize_improvements(
                     f"Training-only protocol adequacy is {selection_protocol_assessment.adequacy_score:.2f}, "
                     f"with missing coverage in {', '.join(missing_protocols) if missing_protocols else 'important stimulus families'}."
                 ),
-                expected_benefit="Better identifiability, stronger family separation, and tighter posterior intervals.",
+                expected_benefit="Better identifiability, stronger family separation, and tighter uncertainty intervals.",
                 recommended_actions=tuple(dict.fromkeys(protocol_actions)),
             )
         )
@@ -232,7 +232,7 @@ def prioritize_improvements(
                     expected_benefit="Additional priors or more informative protocols should shrink the uncertainty family.",
                     recommended_actions=(
                         "Add richer stimuli or stronger priors before interpreting weakly constrained parameters biologically.",
-                        "Promote posterior diagnostics once the SBI path is active for this dataset.",
+                        "Promote SBI diagnostics once the probabilistic inference path is active for this dataset.",
                     ),
                 )
             )

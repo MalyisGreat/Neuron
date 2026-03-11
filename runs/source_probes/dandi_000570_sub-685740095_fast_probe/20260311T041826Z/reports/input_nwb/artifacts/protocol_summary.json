@@ -1,0 +1,61 @@
+{
+  "dataset_id": "sub-685740095_ses-685814154_icephys",
+  "sweeps": [
+    {
+      "protocol_id": "sweep_4",
+      "holdout": false,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "hyperpolarizing_only"
+      ],
+      "duration_ms": 3020.0,
+      "dt_ms": 0.2,
+      "min_current": -1.100000021625469,
+      "max_current": 0.0,
+      "mean_current": -0.3659271595011792
+    },
+    {
+      "protocol_id": "sweep_5",
+      "holdout": false,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "hyperpolarizing_only"
+      ],
+      "duration_ms": 3020.0,
+      "dt_ms": 0.2,
+      "min_current": -0.9000000050773949,
+      "max_current": 0.0,
+      "mean_current": -0.2997019884587706
+    },
+    {
+      "protocol_id": "sweep_17",
+      "holdout": true,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "mixed"
+      ],
+      "duration_ms": 5080.0,
+      "dt_ms": 0.2,
+      "min_current": -0.500000006675716,
+      "max_current": 19.99999943436137,
+      "mean_current": 0.12301181065809759
+    },
+    {
+      "protocol_id": "sweep_23",
+      "holdout": false,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "mixed"
+      ],
+      "duration_ms": 34020.0,
+      "dt_ms": 0.2,
+      "min_current": -0.500000006675716,
+      "max_current": 8.000000106811456,
+      "mean_current": 3.7623192083085
+    }
+  ]
+}

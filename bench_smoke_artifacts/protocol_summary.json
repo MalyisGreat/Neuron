@@ -1,0 +1,41 @@
+{
+  "dataset_id": "tonic_spiker_synthetic",
+  "sweeps": [
+    {
+      "protocol_id": "hyperpolarizing_train",
+      "holdout": false,
+      "tags": [
+        "hyperpolarizing"
+      ],
+      "duration_ms": 260.0,
+      "dt_ms": 0.1,
+      "min_current": -2.5,
+      "max_current": 0.0,
+      "mean_current": -1.5384615384615385
+    },
+    {
+      "protocol_id": "depolarizing_train",
+      "holdout": false,
+      "tags": [
+        "depolarizing"
+      ],
+      "duration_ms": 260.0,
+      "dt_ms": 0.1,
+      "min_current": 0.0,
+      "max_current": 6.0,
+      "mean_current": 3.6923076923076925
+    },
+    {
+      "protocol_id": "ramp_holdout",
+      "holdout": true,
+      "tags": [
+        "ramp"
+      ],
+      "duration_ms": 280.0,
+      "dt_ms": 0.1,
+      "min_current": 0.0,
+      "max_current": 7.0,
+      "mean_current": 2.25
+    }
+  ]
+}

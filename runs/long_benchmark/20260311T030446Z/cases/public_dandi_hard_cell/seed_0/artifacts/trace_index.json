@@ -1,0 +1,132 @@
+{
+  "series": [
+    {
+      "role": "target",
+      "protocol_id": "sweep_4",
+      "time_key": "time__sweep_4",
+      "current_key": "current__sweep_4",
+      "voltage_key": "target_voltage__sweep_4",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_4",
+      "family_rank": 1,
+      "motif_id": "rebound_spiker",
+      "voltage_key": "pred_rank1__rebound_spiker__sweep_4",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_4",
+      "family_rank": 2,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank2__adapting_spiker__sweep_4",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_4",
+      "family_rank": 3,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank3__classic_spiker__sweep_4",
+      "holdout": true
+    },
+    {
+      "role": "target",
+      "protocol_id": "sweep_5",
+      "time_key": "time__sweep_5",
+      "current_key": "current__sweep_5",
+      "voltage_key": "target_voltage__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_5",
+      "family_rank": 1,
+      "motif_id": "rebound_spiker",
+      "voltage_key": "pred_rank1__rebound_spiker__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_5",
+      "family_rank": 2,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank2__adapting_spiker__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_5",
+      "family_rank": 3,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank3__classic_spiker__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "target",
+      "protocol_id": "sweep_10",
+      "time_key": "time__sweep_10",
+      "current_key": "current__sweep_10",
+      "voltage_key": "target_voltage__sweep_10",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_10",
+      "family_rank": 1,
+      "motif_id": "rebound_spiker",
+      "voltage_key": "pred_rank1__rebound_spiker__sweep_10",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_10",
+      "family_rank": 2,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank2__adapting_spiker__sweep_10",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_10",
+      "family_rank": 3,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank3__classic_spiker__sweep_10",
+      "holdout": false
+    },
+    {
+      "role": "target",
+      "protocol_id": "sweep_15",
+      "time_key": "time__sweep_15",
+      "current_key": "current__sweep_15",
+      "voltage_key": "target_voltage__sweep_15",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_15",
+      "family_rank": 1,
+      "motif_id": "rebound_spiker",
+      "voltage_key": "pred_rank1__rebound_spiker__sweep_15",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_15",
+      "family_rank": 2,
+      "motif_id": "adapting_spiker",
+      "voltage_key": "pred_rank2__adapting_spiker__sweep_15",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_15",
+      "family_rank": 3,
+      "motif_id": "classic_spiker",
+      "voltage_key": "pred_rank3__classic_spiker__sweep_15",
+      "holdout": false
+    }
+  ]
+}

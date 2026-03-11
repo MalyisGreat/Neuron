@@ -1,0 +1,133 @@
+{
+  "dataset_id": "sub-665691251_ses-665718232_icephys",
+  "source": "nwb",
+  "total_sweeps": 4,
+  "train_protocol_ids": [
+    "sweep_5",
+    "sweep_10",
+    "sweep_15"
+  ],
+  "holdout_protocol_ids": [
+    "sweep_4"
+  ],
+  "train_sweeps": [
+    {
+      "protocol_id": "sweep_5",
+      "holdout": false,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "mixed"
+      ],
+      "dt_ms": 0.2,
+      "current_units": "pA_scaled",
+      "recording_site": "soma",
+      "protocol_metadata": {
+        "sweep_number": 5,
+        "stimulus_name": "data_00005_DA0",
+        "response_name": "data_00005_AD0",
+        "source_current_units": "amperes",
+        "source_voltage_units": "volts",
+        "applied_current_scale": 0.008
+      },
+      "recording_metadata": {
+        "response_type": "CurrentClampSeries",
+        "stimulus_type": "CurrentClampStimulusSeries"
+      }
+    },
+    {
+      "protocol_id": "sweep_10",
+      "holdout": false,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "depolarizing_only"
+      ],
+      "dt_ms": 0.2,
+      "current_units": "pA_scaled",
+      "recording_site": "soma",
+      "protocol_metadata": {
+        "sweep_number": 10,
+        "stimulus_name": "data_00010_DA0",
+        "response_name": "data_00010_AD0",
+        "source_current_units": "amperes",
+        "source_voltage_units": "volts",
+        "applied_current_scale": 0.008
+      },
+      "recording_metadata": {
+        "response_type": "CurrentClampSeries",
+        "stimulus_type": "CurrentClampStimulusSeries"
+      }
+    },
+    {
+      "protocol_id": "sweep_15",
+      "holdout": false,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "depolarizing_only"
+      ],
+      "dt_ms": 0.2,
+      "current_units": "pA_scaled",
+      "recording_site": "soma",
+      "protocol_metadata": {
+        "sweep_number": 15,
+        "stimulus_name": "data_00015_DA0",
+        "response_name": "data_00015_AD0",
+        "source_current_units": "amperes",
+        "source_voltage_units": "volts",
+        "applied_current_scale": 0.008
+      },
+      "recording_metadata": {
+        "response_type": "CurrentClampSeries",
+        "stimulus_type": "CurrentClampStimulusSeries"
+      }
+    }
+  ],
+  "holdout_sweeps": [
+    {
+      "protocol_id": "sweep_4",
+      "holdout": true,
+      "tags": [
+        "nwb",
+        "current_clamp",
+        "mixed"
+      ],
+      "dt_ms": 0.2,
+      "current_units": "pA_scaled",
+      "recording_site": "soma",
+      "protocol_metadata": {
+        "sweep_number": 4,
+        "stimulus_name": "data_00004_DA0",
+        "response_name": "data_00004_AD0",
+        "source_current_units": "amperes",
+        "source_voltage_units": "volts",
+        "applied_current_scale": 0.008
+      },
+      "recording_metadata": {
+        "response_type": "CurrentClampSeries",
+        "stimulus_type": "CurrentClampStimulusSeries"
+      }
+    }
+  ],
+  "dataset_metadata": {
+    "path": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630\\sub-665691251\\sub-665691251_ses-665718232_icephys.nwb",
+    "selected_sweep_numbers": [
+      4,
+      5,
+      10,
+      15
+    ],
+    "recommended_sweep_numbers": [
+      4,
+      5,
+      10,
+      15
+    ],
+    "recommended_holdout_sweep_numbers": [
+      4
+    ],
+    "downsample_factor": 10,
+    "current_scale": 0.008
+  }
+}

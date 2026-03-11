@@ -1,0 +1,2393 @@
+{
+  "dataset_id": "tonic_spiker_synthetic",
+  "dataset_features": {
+    "per_sweep": {
+      "hyperpolarizing_train": {
+        "protocol_id": "hyperpolarizing_train",
+        "spike_count": 1.0,
+        "firing_rate_hz": 6.25,
+        "first_spike_latency_ms": 0.7000000000000028,
+        "adaptation_ratio": null,
+        "steady_state_voltage_mV": -61.712224857005694,
+        "baseline_voltage_mV": -49.32870271802994,
+        "peak_voltage_mV": 60.0,
+        "trough_voltage_mV": -73.26023363064374,
+        "sag_ratio": 0.4825436707666427,
+        "rebound_spike_count": 5.0,
+        "subthreshold_deflection_mV": -12.383522138975756,
+        "spike_times_ms": [
+          40.7
+        ]
+      },
+      "depolarizing_train": {
+        "protocol_id": "depolarizing_train",
+        "spike_count": 22.0,
+        "firing_rate_hz": 137.5,
+        "first_spike_latency_ms": 0.6000000000000014,
+        "adaptation_ratio": 0.9866666666666675,
+        "steady_state_voltage_mV": -42.856886070308214,
+        "baseline_voltage_mV": -49.32870271802994,
+        "peak_voltage_mV": 60.0,
+        "trough_voltage_mV": -72.20869014001875,
+        "sag_ratio": null,
+        "rebound_spike_count": 0.0,
+        "subthreshold_deflection_mV": 6.471816647721724,
+        "spike_times_ms": [
+          40.6,
+          48.1,
+          55.6,
+          63.0,
+          70.4,
+          77.80000000000001,
+          85.30000000000001,
+          92.7,
+          100.10000000000001,
+          107.5,
+          114.9,
+          122.4,
+          129.8,
+          137.20000000000002,
+          144.6,
+          152.0,
+          159.4,
+          166.8,
+          174.20000000000002,
+          181.60000000000002,
+          189.0,
+          196.4
+        ]
+      },
+      "ramp_holdout": {
+        "protocol_id": "ramp_holdout",
+        "spike_count": 21.0,
+        "firing_rate_hz": 116.73151750972762,
+        "first_spike_latency_ms": 0.5,
+        "adaptation_ratio": 0.5950413223140486,
+        "steady_state_voltage_mV": -41.166639571547584,
+        "baseline_voltage_mV": -49.320086545088174,
+        "peak_voltage_mV": 60.0,
+        "trough_voltage_mV": -72.26130192147913,
+        "sag_ratio": null,
+        "rebound_spike_count": 0.0,
+        "subthreshold_deflection_mV": 8.15344697354059,
+        "spike_times_ms": [
+          40.6,
+          52.7,
+          63.800000000000004,
+          74.4,
+          84.4,
+          94.10000000000001,
+          103.4,
+          112.4,
+          121.2,
+          129.8,
+          138.20000000000002,
+          146.4,
+          154.4,
+          162.4,
+          170.20000000000002,
+          177.8,
+          185.4,
+          192.9,
+          200.3,
+          207.60000000000002,
+          214.8
+        ]
+      }
+    },
+    "summary": {
+      "mean_spike_count": 14.666666666666666,
+      "mean_firing_rate_hz": 86.82717250324254,
+      "mean_first_spike_latency_ms": 0.6000000000000014,
+      "mean_adaptation_ratio": 0.7908539944903581,
+      "mean_sag_ratio": 0.4825436707666427,
+      "mean_rebound_spike_count": 1.6666666666666667,
+      "mean_subthreshold_deflection_mV": 0.7472471607621856,
+      "num_sweeps": 3.0
+    },
+    "qc": {
+      "ok": true,
+      "issues": []
+    },
+    "external": {
+      "efel": {
+        "available": false
+      },
+      "ipfx": {
+        "available": false
+      },
+      "dataset_source": "synthetic"
+    }
+  },
+  "protocol_assessment": {
+    "adequacy_score": 0.9500000000000001,
+    "protocol_type_counts": {
+      "hyperpolarizing": 1,
+      "depolarizing": 2,
+      "ramp": 1,
+      "noise": 0,
+      "other": 0
+    },
+    "has_holdout": true,
+    "has_hyperpolarizing": true,
+    "has_depolarizing": true,
+    "has_ramp": true,
+    "has_noise": false,
+    "dynamic_range_current": 9.5,
+    "warnings": [],
+    "recommendations": [
+      "Add a noisy or dynamically rich current injection for stronger identifiability."
+    ]
+  },
+  "retrieval_candidates": [
+    {
+      "motif": {
+        "motif_id": "rebound_spiker",
+        "description": "Na/K/leak with low-threshold calcium for mixed rebound and brief-pulse spiking without strong slow adaptation.",
+        "channel_names": [
+          "na_fast",
+          "kdr",
+          "ca_t",
+          "leak"
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ca_t_soma",
+            "lower": 0.001,
+            "upper": 6.0,
+            "default": 0.9,
+            "transform": "log",
+            "description": "Low-threshold calcium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ca_t",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "CaT time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ca_t_mV",
+            "lower": -10.0,
+            "upper": 10.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "CaT voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "feature_profile": {
+          "spike_count": 2.0,
+          "adaptation_ratio": 1.1,
+          "rebound_spike_count": 1.0,
+          "first_spike_latency_ms": 40.0
+        },
+        "tags": [
+          "spiking",
+          "rebound",
+          "phasic"
+        ],
+        "source_references": [
+          {
+            "label": "Allen Cell Types",
+            "url": "https://allensdk.readthedocs.io/"
+          },
+          {
+            "label": "ModelDB",
+            "url": "https://modeldb.science/"
+          }
+        ],
+        "backend_preferences": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ]
+      },
+      "score": 4.898123336597964,
+      "reasons": [
+        "feature-profile match=1.05",
+        "target contains spikes",
+        "target shows rebound spiking",
+        "hyperpolarizing sweeps show sag/rebound structure",
+        "complexity penalty=0.15"
+      ]
+    },
+    {
+      "motif": {
+        "motif_id": "rebound_burster",
+        "description": "Na/K/leak with low-threshold calcium and slow adaptation for rebound bursting motifs.",
+        "channel_names": [
+          "na_fast",
+          "kdr",
+          "m",
+          "ca_t",
+          "leak"
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_m_soma",
+            "lower": 0.001,
+            "upper": 2.0,
+            "default": 0.08,
+            "transform": "log",
+            "description": "Slow adaptation conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_m",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Adaptation time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ca_t_soma",
+            "lower": 0.001,
+            "upper": 6.0,
+            "default": 0.9,
+            "transform": "log",
+            "description": "Low-threshold calcium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ca_t",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "CaT time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ca_t_mV",
+            "lower": -10.0,
+            "upper": 10.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "CaT voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "feature_profile": {
+          "spike_count": 2.0,
+          "adaptation_ratio": 1.8,
+          "rebound_spike_count": 2.0,
+          "first_spike_latency_ms": 60.0
+        },
+        "tags": [
+          "spiking",
+          "adaptation",
+          "rebound",
+          "bursting"
+        ],
+        "source_references": [
+          {
+            "label": "Allen Cell Types",
+            "url": "https://allensdk.readthedocs.io/"
+          },
+          {
+            "label": "ModelDB",
+            "url": "https://modeldb.science/"
+          }
+        ],
+        "backend_preferences": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ]
+      },
+      "score": 4.537220305623169,
+      "reasons": [
+        "feature-profile match=1.39",
+        "target contains spikes",
+        "adaptation evidence missing",
+        "target shows rebound spiking",
+        "hyperpolarizing sweeps show sag/rebound structure",
+        "complexity penalty=0.30"
+      ]
+    },
+    {
+      "motif": {
+        "motif_id": "delayed_rebound_spiker",
+        "description": "Na/K/leak with delay potassium and low-threshold calcium for delayed mixed-step and rebound responses.",
+        "channel_names": [
+          "na_fast",
+          "kdr",
+          "ka",
+          "ca_t",
+          "leak"
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ka_soma",
+            "lower": 0.001,
+            "upper": 25.0,
+            "default": 1.2,
+            "transform": "log",
+            "description": "Delay-biased transient potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ka",
+            "lower": 0.5,
+            "upper": 8.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Delay potassium time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ka_mV",
+            "lower": -15.0,
+            "upper": 15.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "Delay potassium voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ca_t_soma",
+            "lower": 0.001,
+            "upper": 6.0,
+            "default": 0.9,
+            "transform": "log",
+            "description": "Low-threshold calcium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ca_t",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "CaT time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ca_t_mV",
+            "lower": -10.0,
+            "upper": 10.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "CaT voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "feature_profile": {
+          "spike_count": 2.0,
+          "adaptation_ratio": 1.1,
+          "rebound_spike_count": 1.0,
+          "first_spike_latency_ms": 600.0
+        },
+        "tags": [
+          "spiking",
+          "delay",
+          "rebound"
+        ],
+        "source_references": [
+          {
+            "label": "Allen Cell Types",
+            "url": "https://allensdk.readthedocs.io/"
+          },
+          {
+            "label": "ModelDB",
+            "url": "https://modeldb.science/"
+          }
+        ],
+        "backend_preferences": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ]
+      },
+      "score": 3.9436208368724115,
+      "reasons": [
+        "feature-profile match=1.04",
+        "target contains spikes",
+        "delay evidence missing",
+        "target shows rebound spiking",
+        "hyperpolarizing sweeps show sag/rebound structure",
+        "complexity penalty=0.30"
+      ]
+    },
+    {
+      "motif": {
+        "motif_id": "delayed_rebound_burster",
+        "description": "Na/K/leak with delay potassium, low-threshold calcium, and slow adaptation for delayed rebound-adapting cells.",
+        "channel_names": [
+          "na_fast",
+          "kdr",
+          "ka",
+          "m",
+          "ca_t",
+          "leak"
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_m_soma",
+            "lower": 0.001,
+            "upper": 2.0,
+            "default": 0.08,
+            "transform": "log",
+            "description": "Slow adaptation conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_m",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Adaptation time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ka_soma",
+            "lower": 0.001,
+            "upper": 25.0,
+            "default": 1.2,
+            "transform": "log",
+            "description": "Delay-biased transient potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ka",
+            "lower": 0.5,
+            "upper": 8.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Delay potassium time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ka_mV",
+            "lower": -15.0,
+            "upper": 15.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "Delay potassium voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ca_t_soma",
+            "lower": 0.001,
+            "upper": 6.0,
+            "default": 0.9,
+            "transform": "log",
+            "description": "Low-threshold calcium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ca_t",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "CaT time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ca_t_mV",
+            "lower": -10.0,
+            "upper": 10.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "CaT voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "feature_profile": {
+          "spike_count": 4.0,
+          "adaptation_ratio": 1.8,
+          "rebound_spike_count": 2.0,
+          "first_spike_latency_ms": 900.0
+        },
+        "tags": [
+          "spiking",
+          "delay",
+          "rebound",
+          "adaptation",
+          "bursting"
+        ],
+        "source_references": [
+          {
+            "label": "Allen Cell Types",
+            "url": "https://allensdk.readthedocs.io/"
+          },
+          {
+            "label": "ModelDB",
+            "url": "https://modeldb.science/"
+          }
+        ],
+        "backend_preferences": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ]
+      },
+      "score": 3.699989931357278,
+      "reasons": [
+        "feature-profile match=1.50",
+        "target contains spikes",
+        "adaptation evidence missing",
+        "delay evidence missing",
+        "target shows rebound spiking",
+        "hyperpolarizing sweeps show sag/rebound structure",
+        "complexity penalty=0.45"
+      ]
+    },
+    {
+      "motif": {
+        "motif_id": "classic_spiker",
+        "description": "Minimal Na/K/leak tonic spiker with fixed kinetics.",
+        "channel_names": [
+          "na_fast",
+          "kdr",
+          "leak"
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "feature_profile": {
+          "spike_count": 4.0,
+          "adaptation_ratio": 1.0,
+          "rebound_spike_count": 0.0,
+          "first_spike_latency_ms": 25.0
+        },
+        "tags": [
+          "spiking",
+          "minimal"
+        ],
+        "source_references": [
+          {
+            "label": "NEURON",
+            "url": "https://nrn.readthedocs.io/"
+          },
+          {
+            "label": "ModelDB",
+            "url": "https://modeldb.science/"
+          }
+        ],
+        "backend_preferences": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ]
+      },
+      "score": 1.6906693569823923,
+      "reasons": [
+        "feature-profile match=1.09",
+        "target contains spikes",
+        "complexity penalty=0.00"
+      ]
+    },
+    {
+      "motif": {
+        "motif_id": "adapting_spiker",
+        "description": "Na/K/leak plus an M-current style slow adaptation mechanism.",
+        "channel_names": [
+          "na_fast",
+          "kdr",
+          "m",
+          "leak"
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_m_soma",
+            "lower": 0.001,
+            "upper": 2.0,
+            "default": 0.08,
+            "transform": "log",
+            "description": "Slow adaptation conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_m",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Adaptation time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "feature_profile": {
+          "spike_count": 3.0,
+          "adaptation_ratio": 1.4,
+          "rebound_spike_count": 0.0,
+          "first_spike_latency_ms": 55.0
+        },
+        "tags": [
+          "spiking",
+          "adaptation"
+        ],
+        "source_references": [
+          {
+            "label": "Allen Cell Types",
+            "url": "https://allensdk.readthedocs.io/"
+          },
+          {
+            "label": "BluePyOpt",
+            "url": "https://bluepyopt.readthedocs.io/"
+          }
+        ],
+        "backend_preferences": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ]
+      },
+      "score": 0.765344599204318,
+      "reasons": [
+        "feature-profile match=0.87",
+        "target contains spikes",
+        "adaptation evidence missing",
+        "complexity penalty=0.15"
+      ]
+    }
+  ],
+  "ranked_families": [
+    {
+      "rank": 1,
+      "motif_id": "classic_spiker",
+      "backend_name": "torch_hh",
+      "retrieval_score": 1.6906693569823923,
+      "train_total_loss": 0.0863,
+      "holdout_total_loss": 0.0863,
+      "generalization_gap": 0.0,
+      "metrics": {
+        "ranking_score": 0.0863,
+        "internal_validation_gap": 0.0,
+        "search_seed": 0.0,
+        "complexity_penalty": 0.0,
+        "complexity_support_score": 0.0,
+        "complexity_penalty_multiplier": 1.0,
+        "train_waveform": 0.0,
+        "train_feature": 0.0,
+        "train_spike_timing": 0.0,
+        "holdout_waveform": 0.0,
+        "holdout_feature": 0.0,
+        "holdout_spike_timing": 0.0,
+        "evidence_support_delay": 0.0,
+        "evidence_support_rebound": 0.0,
+        "evidence_support_adaptation": 0.0,
+        "evidence_support_bursting": 0.0
+      },
+      "best_parameters": {
+        "gbar_na_fast_soma": 120.0,
+        "gbar_kdr_soma": 36.0,
+        "gbar_leak_soma": 0.3,
+        "e_leak_mV": -54.387,
+        "cm_uF_cm2": 1.0
+      },
+      "posterior_intervals": {
+        "gbar_na_fast_soma": [
+          120.0,
+          120.0
+        ],
+        "gbar_kdr_soma": [
+          36.0,
+          36.0
+        ],
+        "gbar_leak_soma": [
+          0.3,
+          0.3
+        ],
+        "e_leak_mV": [
+          -54.387,
+          -54.387
+        ],
+        "cm_uF_cm2": [
+          1.0,
+          1.0
+        ]
+      },
+      "weakly_constrained_parameters": [],
+      "posterior_samples": [
+        {
+          "gbar_na_fast_soma": 120.0,
+          "gbar_kdr_soma": 36.0,
+          "gbar_leak_soma": 0.3,
+          "e_leak_mV": -54.387,
+          "cm_uF_cm2": 1.0
+        }
+      ],
+      "fitted_model": {
+        "model_id": "classic_spiker",
+        "morphology": {
+          "kind": "single_compartment",
+          "section_groups": {
+            "soma": {
+              "length_um": 25.0,
+              "diameter_um": 25.0
+            }
+          }
+        },
+        "section_groups": [
+          "soma"
+        ],
+        "mechanisms": [
+          {
+            "name": "na_fast",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": 50.0,
+            "parameter_names": [
+              "gbar_na_fast_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_na_fast_mV",
+              "tau_scale_na_fast"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "kdr",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -77.0,
+            "parameter_names": [
+              "gbar_kdr_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_kdr_mV",
+              "tau_scale_kdr"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "leak",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -54.387,
+            "parameter_names": [
+              "gbar_leak_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [],
+            "metadata": {}
+          }
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "protocols": [
+          {
+            "protocol_id": "hyperpolarizing_train",
+            "current": {
+              "shape": [
+                2600
+              ],
+              "min": -2.5,
+              "max": 0.0,
+              "mean": -1.5384615384615385
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": false,
+            "tags": [
+              "hyperpolarizing"
+            ],
+            "metadata": {}
+          },
+          {
+            "protocol_id": "depolarizing_train",
+            "current": {
+              "shape": [
+                2600
+              ],
+              "min": 0.0,
+              "max": 6.0,
+              "mean": 3.6923076923076925
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": false,
+            "tags": [
+              "depolarizing"
+            ],
+            "metadata": {}
+          },
+          {
+            "protocol_id": "ramp_holdout",
+            "current": {
+              "shape": [
+                2800
+              ],
+              "min": 0.0,
+              "max": 7.0,
+              "mean": 2.25
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": true,
+            "tags": [
+              "ramp"
+            ],
+            "metadata": {}
+          }
+        ],
+        "recording_sites": [
+          "soma"
+        ],
+        "backend_preference": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ],
+        "notes": [
+          "Minimal Na/K/leak tonic spiker with fixed kinetics."
+        ]
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.45454545454545453,
+        "kdr": 0.26956521739130435,
+        "leak": 1.0
+      },
+      "notes": [
+        "Minimal Na/K/leak tonic spiker with fixed kinetics."
+      ]
+    },
+    {
+      "rank": 2,
+      "motif_id": "adapting_spiker",
+      "backend_name": "torch_hh",
+      "retrieval_score": 0.765344599204318,
+      "train_total_loss": 128.15769701470236,
+      "holdout_total_loss": 208.53950720089873,
+      "generalization_gap": 80.38181018619636,
+      "metrics": {
+        "ranking_score": 128.20769701470238,
+        "internal_validation_gap": 0.0,
+        "search_seed": 0.0,
+        "complexity_penalty": 0.05,
+        "complexity_support_score": 0.0,
+        "complexity_penalty_multiplier": 1.0,
+        "train_waveform": 80.26854938973952,
+        "train_feature": 0.4256773563950318,
+        "train_spike_timing": 10.166666666666668,
+        "holdout_waveform": 115.26986584537896,
+        "holdout_feature": 0.47547308761940543,
+        "holdout_spike_timing": 24.017647058823528,
+        "evidence_support_delay": 0.0,
+        "evidence_support_rebound": 1.0,
+        "evidence_support_adaptation": 0.0,
+        "evidence_support_bursting": 1.0
+      },
+      "best_parameters": {
+        "gbar_na_fast_soma": 92.99855301404872,
+        "gbar_kdr_soma": 50.161808804124796,
+        "gbar_leak_soma": 0.6950258123591313,
+        "e_leak_mV": -55.28674264060824,
+        "cm_uF_cm2": 1.4099390411649058,
+        "gbar_m_soma": 0.046802801675160086,
+        "tau_scale_m": 1.1406040280372078
+      },
+      "posterior_intervals": {
+        "gbar_na_fast_soma": [
+          92.99855301404872,
+          92.99855301404872
+        ],
+        "gbar_kdr_soma": [
+          50.161808804124796,
+          50.161808804124796
+        ],
+        "gbar_leak_soma": [
+          0.6950258123591313,
+          0.6950258123591313
+        ],
+        "e_leak_mV": [
+          -55.28674264060824,
+          -55.28674264060824
+        ],
+        "cm_uF_cm2": [
+          1.4099390411649058,
+          1.4099390411649058
+        ],
+        "gbar_m_soma": [
+          0.046802801675160086,
+          0.046802801675160086
+        ],
+        "tau_scale_m": [
+          1.1406040280372078,
+          1.1406040280372078
+        ]
+      },
+      "weakly_constrained_parameters": [],
+      "posterior_samples": [
+        {
+          "gbar_na_fast_soma": 92.99855301404872,
+          "gbar_kdr_soma": 50.161808804124796,
+          "gbar_leak_soma": 0.6950258123591313,
+          "e_leak_mV": -55.28674264060824,
+          "cm_uF_cm2": 1.4099390411649058,
+          "gbar_m_soma": 0.046802801675160086,
+          "tau_scale_m": 1.1406040280372078
+        }
+      ],
+      "fitted_model": {
+        "model_id": "adapting_spiker",
+        "morphology": {
+          "kind": "single_compartment",
+          "section_groups": {
+            "soma": {
+              "length_um": 25.0,
+              "diameter_um": 25.0
+            }
+          }
+        },
+        "section_groups": [
+          "soma"
+        ],
+        "mechanisms": [
+          {
+            "name": "na_fast",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": 50.0,
+            "parameter_names": [
+              "gbar_na_fast_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_na_fast_mV",
+              "tau_scale_na_fast"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "kdr",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -77.0,
+            "parameter_names": [
+              "gbar_kdr_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_kdr_mV",
+              "tau_scale_kdr"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "m",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -90.0,
+            "parameter_names": [
+              "gbar_m_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_m_mV",
+              "tau_scale_m"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "leak",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -54.387,
+            "parameter_names": [
+              "gbar_leak_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [],
+            "metadata": {}
+          }
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_m_soma",
+            "lower": 0.001,
+            "upper": 2.0,
+            "default": 0.08,
+            "transform": "log",
+            "description": "Slow adaptation conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_m",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Adaptation time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "protocols": [
+          {
+            "protocol_id": "hyperpolarizing_train",
+            "current": {
+              "shape": [
+                2600
+              ],
+              "min": -2.5,
+              "max": 0.0,
+              "mean": -1.5384615384615385
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": false,
+            "tags": [
+              "hyperpolarizing"
+            ],
+            "metadata": {}
+          },
+          {
+            "protocol_id": "depolarizing_train",
+            "current": {
+              "shape": [
+                2600
+              ],
+              "min": 0.0,
+              "max": 6.0,
+              "mean": 3.6923076923076925
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": false,
+            "tags": [
+              "depolarizing"
+            ],
+            "metadata": {}
+          },
+          {
+            "protocol_id": "ramp_holdout",
+            "current": {
+              "shape": [
+                2800
+              ],
+              "min": 0.0,
+              "max": 7.0,
+              "mean": 2.25
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": true,
+            "tags": [
+              "ramp"
+            ],
+            "metadata": {}
+          }
+        ],
+        "recording_sites": [
+          "soma"
+        ],
+        "backend_preference": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ],
+        "notes": [
+          "Na/K/leak plus an M-current style slow adaptation mechanism."
+        ]
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "m",
+        "leak"
+      ],
+      "pruned_channels": [
+        "m"
+      ],
+      "channel_support": {
+        "na_fast": 0.33181160460931236,
+        "kdr": 0.392711380905433,
+        "m": 0.022912857266213147,
+        "leak": 1.0
+      },
+      "notes": [
+        "Na/K/leak plus an M-current style slow adaptation mechanism."
+      ]
+    },
+    {
+      "rank": 3,
+      "motif_id": "rebound_spiker",
+      "backend_name": "torch_hh",
+      "retrieval_score": 4.898123336597964,
+      "train_total_loss": 134.46040065831758,
+      "holdout_total_loss": 203.3978521508981,
+      "generalization_gap": 68.93745149258052,
+      "metrics": {
+        "ranking_score": 134.5104006583176,
+        "internal_validation_gap": 0.0,
+        "search_seed": 0.0,
+        "complexity_penalty": 0.05,
+        "complexity_support_score": 1.0,
+        "complexity_penalty_multiplier": 1.0,
+        "train_waveform": 92.0640835532833,
+        "train_feature": 0.27110664800545864,
+        "train_spike_timing": 6.9785714285714295,
+        "holdout_waveform": 127.22943424638287,
+        "holdout_feature": 0.21333231335355854,
+        "holdout_spike_timing": 12.779999999999998,
+        "evidence_support_delay": 0.0,
+        "evidence_support_rebound": 1.0,
+        "evidence_support_adaptation": 0.0,
+        "evidence_support_bursting": 1.0
+      },
+      "best_parameters": {
+        "gbar_na_fast_soma": 107.88089577302414,
+        "gbar_kdr_soma": 60.31848548036564,
+        "gbar_leak_soma": 0.3264647503650502,
+        "e_leak_mV": -58.13668561212778,
+        "cm_uF_cm2": 1.1084785164728455,
+        "gbar_ca_t_soma": 2.574201418184084,
+        "tau_scale_ca_t": 1.3788323852516968,
+        "vshift_ca_t_mV": -2.8149409432279704
+      },
+      "posterior_intervals": {
+        "gbar_na_fast_soma": [
+          107.88089577302414,
+          107.88089577302414
+        ],
+        "gbar_kdr_soma": [
+          60.31848548036564,
+          60.31848548036564
+        ],
+        "gbar_leak_soma": [
+          0.3264647503650502,
+          0.3264647503650502
+        ],
+        "e_leak_mV": [
+          -58.13668561212778,
+          -58.13668561212778
+        ],
+        "cm_uF_cm2": [
+          1.1084785164728455,
+          1.1084785164728455
+        ],
+        "gbar_ca_t_soma": [
+          2.574201418184084,
+          2.574201418184084
+        ],
+        "tau_scale_ca_t": [
+          1.3788323852516968,
+          1.3788323852516968
+        ],
+        "vshift_ca_t_mV": [
+          -2.8149409432279704,
+          -2.8149409432279704
+        ]
+      },
+      "weakly_constrained_parameters": [],
+      "posterior_samples": [
+        {
+          "gbar_na_fast_soma": 107.88089577302414,
+          "gbar_kdr_soma": 60.31848548036564,
+          "gbar_leak_soma": 0.3264647503650502,
+          "e_leak_mV": -58.13668561212778,
+          "cm_uF_cm2": 1.1084785164728455,
+          "gbar_ca_t_soma": 2.574201418184084,
+          "tau_scale_ca_t": 1.3788323852516968,
+          "vshift_ca_t_mV": -2.8149409432279704
+        }
+      ],
+      "fitted_model": {
+        "model_id": "rebound_spiker",
+        "morphology": {
+          "kind": "single_compartment",
+          "section_groups": {
+            "soma": {
+              "length_um": 25.0,
+              "diameter_um": 25.0
+            }
+          }
+        },
+        "section_groups": [
+          "soma"
+        ],
+        "mechanisms": [
+          {
+            "name": "na_fast",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": 50.0,
+            "parameter_names": [
+              "gbar_na_fast_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_na_fast_mV",
+              "tau_scale_na_fast"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "kdr",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -77.0,
+            "parameter_names": [
+              "gbar_kdr_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_kdr_mV",
+              "tau_scale_kdr"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "ca_t",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": 120.0,
+            "parameter_names": [
+              "gbar_ca_t_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [
+              "vshift_ca_t_mV",
+              "tau_scale_ca_t"
+            ],
+            "metadata": {}
+          },
+          {
+            "name": "leak",
+            "region": "soma",
+            "family": "ion_channel",
+            "reversal_potential_mV": -54.387,
+            "parameter_names": [
+              "gbar_leak_soma"
+            ],
+            "fixed_kinetics": true,
+            "kinetic_modifiers": [],
+            "metadata": {}
+          }
+        ],
+        "parameters": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "default": 120.0,
+            "transform": "log",
+            "description": "Maximal fast sodium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "default": 36.0,
+            "transform": "log",
+            "description": "Delayed rectifier potassium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "default": 0.3,
+            "transform": "log",
+            "description": "Leak conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "default": -54.387,
+            "transform": "linear",
+            "description": "Leak reversal potential",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "Membrane capacitance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "gbar_ca_t_soma",
+            "lower": 0.001,
+            "upper": 6.0,
+            "default": 0.9,
+            "transform": "log",
+            "description": "Low-threshold calcium conductance",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "tau_scale_ca_t",
+            "lower": 0.5,
+            "upper": 2.5,
+            "default": 1.0,
+            "transform": "linear",
+            "description": "CaT time-scale multiplier",
+            "prior_mean": null,
+            "prior_std": null
+          },
+          {
+            "name": "vshift_ca_t_mV",
+            "lower": -10.0,
+            "upper": 10.0,
+            "default": 0.0,
+            "transform": "linear",
+            "description": "CaT voltage shift",
+            "prior_mean": null,
+            "prior_std": null
+          }
+        ],
+        "protocols": [
+          {
+            "protocol_id": "hyperpolarizing_train",
+            "current": {
+              "shape": [
+                2600
+              ],
+              "min": -2.5,
+              "max": 0.0,
+              "mean": -1.5384615384615385
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": false,
+            "tags": [
+              "hyperpolarizing"
+            ],
+            "metadata": {}
+          },
+          {
+            "protocol_id": "depolarizing_train",
+            "current": {
+              "shape": [
+                2600
+              ],
+              "min": 0.0,
+              "max": 6.0,
+              "mean": 3.6923076923076925
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": false,
+            "tags": [
+              "depolarizing"
+            ],
+            "metadata": {}
+          },
+          {
+            "protocol_id": "ramp_holdout",
+            "current": {
+              "shape": [
+                2800
+              ],
+              "min": 0.0,
+              "max": 7.0,
+              "mean": 2.25
+            },
+            "dt_ms": 0.1,
+            "current_units": "uA_per_cm2",
+            "holdout": true,
+            "tags": [
+              "ramp"
+            ],
+            "metadata": {}
+          }
+        ],
+        "recording_sites": [
+          "soma"
+        ],
+        "backend_preference": [
+          "torch_hh",
+          "neuron",
+          "jaxley"
+        ],
+        "notes": [
+          "Na/K/leak with low-threshold calcium for mixed rebound and brief-pulse spiking without strong slow adaptation."
+        ]
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "ca_t",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.3994586171501097,
+        "kdr": 0.48103030852491857,
+        "ca_t": 0.4289383927628079,
+        "leak": 1.0
+      },
+      "notes": [
+        "Na/K/leak with low-threshold calcium for mixed rebound and brief-pulse spiking without strong slow adaptation."
+      ]
+    }
+  ],
+  "family_assessments": {
+    "1": {
+      "confidence_label": "high",
+      "support_score": 1.0,
+      "warnings": [],
+      "strengths": [
+        "Held-out loss closely tracks training loss.",
+        "Posterior intervals are tight for the retained parameter set.",
+        "Protocol set is reasonably informative for current-clamp conductance fitting.",
+        "Spike timing on held-out sweeps is reasonably controlled."
+      ],
+      "recommended_next_protocols": [
+        "Add a noisy or dynamically rich current injection for stronger identifiability."
+      ]
+    },
+    "2": {
+      "confidence_label": "moderate",
+      "support_score": 0.5,
+      "warnings": [
+        "Generalization gap is non-trivial; this family may be overfitting the training sweeps."
+      ],
+      "strengths": [
+        "Posterior intervals are tight for the retained parameter set.",
+        "Protocol set is reasonably informative for current-clamp conductance fitting."
+      ],
+      "recommended_next_protocols": [
+        "Add a noisy or dynamically rich current injection for stronger identifiability."
+      ]
+    },
+    "3": {
+      "confidence_label": "moderate",
+      "support_score": 0.5,
+      "warnings": [
+        "Generalization gap is non-trivial; this family may be overfitting the training sweeps."
+      ],
+      "strengths": [
+        "Posterior intervals are tight for the retained parameter set.",
+        "Protocol set is reasonably informative for current-clamp conductance fitting."
+      ],
+      "recommended_next_protocols": [
+        "Add a noisy or dynamically rich current injection for stronger identifiability."
+      ]
+    }
+  },
+  "improvement_opportunities": [
+    {
+      "category": "protocol_design",
+      "title": "Training protocol richness is the main bottleneck",
+      "importance": 0.7000000000000001,
+      "why": "Training-only protocol adequacy is 0.60, with missing coverage in ramp, dynamic/noisy.",
+      "expected_benefit": "Better identifiability, stronger family separation, and tighter posterior intervals.",
+      "recommended_actions": [
+        "Add a ramp protocol to probe threshold and adaptation smoothly.",
+        "Add a noisy or dynamically rich current injection for stronger identifiability.",
+        "Reserve at least one sweep family as held-out evaluation.",
+        "Prefer adding training sweeps that fill missing stimulus families before increasing optimizer budget."
+      ]
+    },
+    {
+      "category": "ecosystem",
+      "title": "Real-world validation breadth is still limited by missing ecosystem backends",
+      "importance": 0.32,
+      "why": "The local environment still cannot run the full NEURON or Allen integration paths end to end.",
+      "expected_benefit": "Those paths would strengthen external validation more than additional synthetic tuning.",
+      "recommended_actions": [
+        "Install and validate the NEURON backend on at least one curated imported model.",
+        "Install AllenSDK and add a second public real-data benchmark cell."
+      ]
+    }
+  ],
+  "baseline_plan": {
+    "bluepyopt": {
+      "available": false,
+      "recipe": {
+        "dataset_id": "tonic_spiker_synthetic",
+        "motif_id": "classic_spiker",
+        "parameter_names": [
+          "gbar_na_fast_soma",
+          "gbar_kdr_soma",
+          "gbar_leak_soma",
+          "e_leak_mV",
+          "cm_uF_cm2"
+        ],
+        "protocol_ids": [
+          "hyperpolarizing_train",
+          "depolarizing_train",
+          "ramp_holdout"
+        ],
+        "engine": "bluepyopt.optimisations.DEAPOptimisation",
+        "direct_optimisation_available": false,
+        "ephys_available": false,
+        "note": "Use BluePyOpt's direct DEAP optimiser path in this project; the legacy bluepyopt.ephys stack is environment-dependent."
+      }
+    },
+    "sbi": {
+      "available": false,
+      "prior_spec": {
+        "motif_id": "classic_spiker",
+        "priors": [
+          {
+            "name": "gbar_na_fast_soma",
+            "lower": 20.0,
+            "upper": 240.0,
+            "transform": "log"
+          },
+          {
+            "name": "gbar_kdr_soma",
+            "lower": 5.0,
+            "upper": 120.0,
+            "transform": "log"
+          },
+          {
+            "name": "gbar_leak_soma",
+            "lower": 0.05,
+            "upper": 1.5,
+            "transform": "log"
+          },
+          {
+            "name": "e_leak_mV",
+            "lower": -80.0,
+            "upper": -45.0,
+            "transform": "linear"
+          },
+          {
+            "name": "cm_uF_cm2",
+            "lower": 0.5,
+            "upper": 2.0,
+            "transform": "linear"
+          }
+        ],
+        "posterior_target": "family-level posterior over bounded conductance parameters"
+      }
+    }
+  },
+  "scientific_caveats": [
+    "This workflow returns a ranked family of HH-style explanations, not a proof of the true biological channel inventory.",
+    "Current-clamp voltage recordings only partly identify conductance structure unless the protocol set is sufficiently rich and priors are strong."
+  ],
+  "metadata": {
+    "backend": "torch_hh",
+    "train_sweeps": 2,
+    "holdout_sweeps": 1,
+    "train_protocol_ids": [
+      "hyperpolarizing_train",
+      "depolarizing_train"
+    ],
+    "holdout_protocol_ids": [
+      "ramp_holdout"
+    ],
+    "selection_scope": "training_only",
+    "selection_protocol_ids": [
+      "hyperpolarizing_train",
+      "depolarizing_train"
+    ],
+    "selection_dataset_features": {
+      "per_sweep": {
+        "hyperpolarizing_train": {
+          "protocol_id": "hyperpolarizing_train",
+          "spike_count": 1.0,
+          "firing_rate_hz": 6.25,
+          "first_spike_latency_ms": 0.7000000000000028,
+          "adaptation_ratio": null,
+          "steady_state_voltage_mV": -61.712224857005694,
+          "baseline_voltage_mV": -49.32870271802994,
+          "peak_voltage_mV": 60.0,
+          "trough_voltage_mV": -73.26023363064374,
+          "sag_ratio": 0.4825436707666427,
+          "rebound_spike_count": 5.0,
+          "subthreshold_deflection_mV": -12.383522138975756,
+          "spike_times_ms": [
+            40.7
+          ]
+        },
+        "depolarizing_train": {
+          "protocol_id": "depolarizing_train",
+          "spike_count": 22.0,
+          "firing_rate_hz": 137.5,
+          "first_spike_latency_ms": 0.6000000000000014,
+          "adaptation_ratio": 0.9866666666666675,
+          "steady_state_voltage_mV": -42.856886070308214,
+          "baseline_voltage_mV": -49.32870271802994,
+          "peak_voltage_mV": 60.0,
+          "trough_voltage_mV": -72.20869014001875,
+          "sag_ratio": null,
+          "rebound_spike_count": 0.0,
+          "subthreshold_deflection_mV": 6.471816647721724,
+          "spike_times_ms": [
+            40.6,
+            48.1,
+            55.6,
+            63.0,
+            70.4,
+            77.80000000000001,
+            85.30000000000001,
+            92.7,
+            100.10000000000001,
+            107.5,
+            114.9,
+            122.4,
+            129.8,
+            137.20000000000002,
+            144.6,
+            152.0,
+            159.4,
+            166.8,
+            174.20000000000002,
+            181.60000000000002,
+            189.0,
+            196.4
+          ]
+        }
+      },
+      "summary": {
+        "mean_spike_count": 11.5,
+        "mean_firing_rate_hz": 71.875,
+        "mean_first_spike_latency_ms": 0.6500000000000021,
+        "mean_adaptation_ratio": 0.9866666666666675,
+        "mean_sag_ratio": 0.4825436707666427,
+        "mean_rebound_spike_count": 2.5,
+        "mean_subthreshold_deflection_mV": -2.9558527456270163,
+        "num_sweeps": 2.0
+      },
+      "qc": {
+        "ok": true,
+        "issues": []
+      },
+      "external": {
+        "efel": {
+          "available": false
+        },
+        "ipfx": {
+          "available": false
+        },
+        "dataset_source": "synthetic"
+      }
+    },
+    "selection_protocol_assessment": {
+      "adequacy_score": 0.6,
+      "protocol_type_counts": {
+        "hyperpolarizing": 1,
+        "depolarizing": 1,
+        "ramp": 0,
+        "noise": 0,
+        "other": 0
+      },
+      "has_holdout": false,
+      "has_hyperpolarizing": true,
+      "has_depolarizing": true,
+      "has_ramp": false,
+      "has_noise": false,
+      "dynamic_range_current": 8.5,
+      "warnings": [
+        "No held-out sweeps were provided; generalization claims are weaker."
+      ],
+      "recommendations": [
+        "Add a ramp protocol to probe threshold and adaptation smoothly.",
+        "Add a noisy or dynamically rich current injection for stronger identifiability.",
+        "Reserve at least one sweep family as held-out evaluation."
+      ]
+    },
+    "fit_config": {
+      "population_size": 4,
+      "refine_starts": 1,
+      "coordinate_rounds": 0,
+      "coordinate_step_scale": 0.25,
+      "gradient_steps": 0,
+      "learning_rate": 0.08,
+      "bootstrap_fraction": 0.8,
+      "ensemble_size": 4,
+      "heldout_weight": 1.0,
+      "internal_validation_weight": 0.75,
+      "loss_weights": {
+        "waveform": 1.0,
+        "spike_timing": 2.0,
+        "feature": 4.0,
+        "subthreshold": 0.75,
+        "derivative": 0.0,
+        "alignment": 0.0,
+        "sparsity": 1.0
+      },
+      "enable_pruning": true,
+      "pruning_activity_threshold": 0.2,
+      "pruning_score_tolerance": 2.5,
+      "use_passive_seed": false,
+      "complexity_penalty_base": 0.05,
+      "evidence_complexity_discount": 0.0,
+      "seed": 0,
+      "search_seed_offsets": []
+    },
+    "retrieval_diversity_bonus": 0.0,
+    "escalation_config": null,
+    "runtime_environment": {
+      "cwd": "E:\\DEVNEW\\Neuron",
+      "python_version": "3.13.5",
+      "python_executable": "C:\\Users\\joshj\\miniconda3\\python.exe",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "cpu_count": 8,
+      "torch_version": "2.6.0+cu124",
+      "torch_threads": 8,
+      "cuda_available": true,
+      "cuda_device_count": 1,
+      "cuda_devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 2080 SUPER",
+          "total_memory_gib": 8.0
+        }
+      ],
+      "disk_free_gib": 1089.05,
+      "disk_total_gib": 1907.71
+    },
+    "optional_dependencies": [
+      {
+        "name": "pynwb",
+        "available": false,
+        "note": "NWB ingestion"
+      },
+      {
+        "name": "allensdk",
+        "available": false,
+        "note": "Allen Cell Types fetch"
+      },
+      {
+        "name": "neuron",
+        "available": false,
+        "note": "NEURON backend"
+      },
+      {
+        "name": "jaxley",
+        "available": false,
+        "note": "Differentiable Jaxley backend"
+      },
+      {
+        "name": "efel",
+        "available": false,
+        "note": "e-feature extraction"
+      },
+      {
+        "name": "ipfx",
+        "available": false,
+        "note": "Allen spike features and QC"
+      },
+      {
+        "name": "bluepyopt",
+        "available": false,
+        "note": "Baseline evolutionary fitting"
+      },
+      {
+        "name": "bluepyopt.ephys",
+        "available": false,
+        "note": "BluePyOpt ephys helper stack"
+      },
+      {
+        "name": "sbi",
+        "available": false,
+        "note": "Simulation-based inference"
+      }
+    ],
+    "collapsed_equivalent_variants": [
+      {
+        "signature": [
+          "na_fast",
+          "kdr",
+          "leak"
+        ],
+        "kept": "classic_spiker",
+        "dropped": "adapting_spiker__pruned__m",
+        "kept_score": 0.0863,
+        "dropped_score": 0.2863
+      },
+      {
+        "signature": [
+          "na_fast",
+          "kdr",
+          "leak"
+        ],
+        "kept": "classic_spiker",
+        "dropped": "rebound_burster__pruned__ca_t_m",
+        "kept_score": 0.0863,
+        "dropped_score": 0.4863
+      },
+      {
+        "signature": [
+          "na_fast",
+          "kdr",
+          "leak"
+        ],
+        "kept": "classic_spiker",
+        "dropped": "delayed_rebound_burster__pruned__ca_t_ka_m",
+        "kept_score": 0.0863,
+        "dropped_score": 0.6863000000000001
+      },
+      {
+        "signature": [
+          "na_fast",
+          "kdr",
+          "ca_t",
+          "leak"
+        ],
+        "kept": "rebound_spiker",
+        "dropped": "delayed_rebound_spiker__pruned__ka",
+        "kept_score": 134.5104006583176,
+        "dropped_score": 134.71040065831758
+      }
+    ],
+    "stages": [
+      "ingest",
+      "qc_and_features",
+      "protocol_assessment",
+      "retrieval",
+      "fit",
+      "prune_and_refit",
+      "heldout_evaluation",
+      "uncertainty_and_reporting"
+    ],
+    "artifacts": {
+      "artifacts_dir": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts",
+      "figures": {
+        "protocol_overview": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\protocol_overview.png",
+        "trace_overlays": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\trace_overlays.png",
+        "residuals": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\residuals.png",
+        "feature_comparison": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\feature_comparison.png",
+        "family_ranking": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\family_ranking.png",
+        "parameter_uncertainty": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\parameter_uncertainty.png",
+        "channel_support": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\channel_support.png",
+        "heldout_trace_overlays": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\heldout_trace_overlays.png"
+      },
+      "data_files": {
+        "trace_archive": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\trace_series.npz",
+        "trace_index": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\trace_index.json",
+        "feature_table": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\feature_table.json",
+        "family_table": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\family_table.json",
+        "uncertainty": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\uncertainty.json",
+        "protocol_summary": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\protocol_summary.json",
+        "graph_requirements": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\graph_requirements.json"
+      },
+      "graph_requirements": [
+        {
+          "id": "protocol_overview",
+          "title": "Protocol Overview",
+          "purpose": "Show the stimulus family, amplitude range, and held-out coverage that determine identifiability.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\protocol_overview.png"
+        },
+        {
+          "id": "trace_overlays",
+          "title": "Observed vs Predicted Traces",
+          "purpose": "Overlay observed and predicted voltages across sweeps for the ranked families.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\trace_overlays.png"
+        },
+        {
+          "id": "heldout_trace_overlays",
+          "title": "Held-out Trace Overlays",
+          "purpose": "Show whether the top family generalizes beyond the training sweeps.",
+          "status": "required_if_holdout",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\heldout_trace_overlays.png"
+        },
+        {
+          "id": "residuals",
+          "title": "Residual Traces",
+          "purpose": "Reveal structured voltage mismatches that a scalar loss can hide.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\residuals.png"
+        },
+        {
+          "id": "feature_comparison",
+          "title": "Feature Comparison",
+          "purpose": "Compare the voltage-trace features that drive e-feature and spike-train validation.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\feature_comparison.png"
+        },
+        {
+          "id": "family_ranking",
+          "title": "Family Ranking",
+          "purpose": "Show the train vs held-out tradeoff for the ranked HH family, not just the top winner.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\family_ranking.png"
+        },
+        {
+          "id": "parameter_uncertainty",
+          "title": "Parameter Uncertainty",
+          "purpose": "Expose posterior intervals relative to parameter bounds instead of hiding uncertainty behind a point estimate.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\parameter_uncertainty.png"
+        },
+        {
+          "id": "channel_support",
+          "title": "Channel Support",
+          "purpose": "Show retained, weak, and pruned channels explicitly for staged channel selection.",
+          "status": "required",
+          "generated": true,
+          "file": "E:\\DEVNEW\\Neuron\\review_benchmark_artifacts\\channel_support.png"
+        },
+        {
+          "id": "posterior_pairplot",
+          "title": "Posterior Pair Plot",
+          "purpose": "Inspect posterior dependence between conductances once a richer posterior stage is enabled.",
+          "status": "saved_raw_only",
+          "generated": false,
+          "file": ""
+        }
+      ]
+    }
+  },
+  "benchmark": {
+    "name": "tonic_spiker",
+    "description": "Synthetic Na/K/leak spiker.",
+    "ground_truth_motif_id": "classic_spiker",
+    "ground_truth_parameters": {
+      "gbar_na_fast_soma": 120.0,
+      "gbar_kdr_soma": 36.0,
+      "gbar_leak_soma": 0.3,
+      "e_leak_mV": -54.387,
+      "cm_uF_cm2": 1.0
+    }
+  }
+}

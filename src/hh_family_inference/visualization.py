@@ -57,7 +57,7 @@ ESSENTIAL_GRAPH_SUITE = (
     {
         "id": "parameter_uncertainty",
         "title": "Parameter Uncertainty",
-        "purpose": "Expose posterior intervals relative to parameter bounds instead of hiding uncertainty behind a point estimate.",
+        "purpose": "Expose ensemble uncertainty intervals relative to parameter bounds instead of hiding uncertainty behind a point estimate.",
         "status": "required",
     },
     {
@@ -68,8 +68,8 @@ ESSENTIAL_GRAPH_SUITE = (
     },
     {
         "id": "posterior_pairplot",
-        "title": "Posterior Pair Plot",
-        "purpose": "Inspect posterior dependence between conductances once a richer posterior stage is enabled.",
+        "title": "Probabilistic Pair Plot",
+        "purpose": "Inspect conductance dependence once a richer probabilistic inference stage is enabled.",
         "status": "saved_raw_only",
     },
 )

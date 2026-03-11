@@ -35,6 +35,7 @@ class JsonDatasetAdapter:
                     voltage_mV=voltage,
                     recording_site=item.get("recording_site", "soma"),
                     metadata=item.get("recording_metadata", {}),
+                    sweep_id=item.get("sweep_id"),
                 )
             )
         return DatasetBundle(
@@ -59,6 +60,7 @@ class JsonDatasetAdapter:
             "sweeps": [
                 {
                     "protocol_id": "depolarizing_train",
+                    "sweep_id": "depolarizing_train__rep1",
                     "dt_ms": 0.1,
                     "current_units": "uA_per_cm2",
                     "current": [0.0, 0.0, 4.0, 4.0, 0.0],

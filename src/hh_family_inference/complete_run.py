@@ -94,6 +94,8 @@ def _build_escalation_config(config: CompleteRunConfig) -> EscalationConfig | No
         score_tolerance=config.adaptive_refit_score_tolerance,
         fit=FitConfig(
             population_size=config.adaptive_refit_population_size or config.fit.population_size,
+            search_generations=config.fit.search_generations,
+            elite_fraction=config.fit.elite_fraction,
             refine_starts=config.adaptive_refit_refine_starts or config.fit.refine_starts,
             coordinate_rounds=(
                 config.adaptive_refit_coordinate_rounds
@@ -125,6 +127,8 @@ def _build_two_stage_config(config: CompleteRunConfig) -> TwoStageTemplateConfig
         return None
     stage2_fit = FitConfig(
         population_size=max(config.fit.population_size, 6),
+        search_generations=config.fit.search_generations,
+        elite_fraction=config.fit.elite_fraction,
         refine_starts=max(config.fit.refine_starts, 2),
         coordinate_rounds=max(config.fit.coordinate_rounds, 1),
         coordinate_step_scale=config.fit.coordinate_step_scale,
@@ -162,6 +166,8 @@ def run_complete_workflow(config: CompleteRunConfig) -> dict[str, Any]:
         include_tests=config.include_tests,
         fit_config={
             "population_size": config.fit.population_size,
+            "search_generations": config.fit.search_generations,
+            "elite_fraction": config.fit.elite_fraction,
             "refine_starts": config.fit.refine_starts,
             "coordinate_rounds": config.fit.coordinate_rounds,
             "gradient_steps": config.fit.gradient_steps,
@@ -179,6 +185,7 @@ def run_complete_workflow(config: CompleteRunConfig) -> dict[str, Any]:
                 "derivative": config.fit.loss_weights.derivative,
                 "alignment": config.fit.loss_weights.alignment,
                 "sparsity": config.fit.loss_weights.sparsity,
+                "pathology": config.fit.loss_weights.pathology,
             },
             "seed": config.fit.seed,
         },
@@ -514,6 +521,8 @@ def build_parser():
     parser.add_argument("--allen-manifest-path", type=Path, default=Path("allen_manifest.json"))
     parser.add_argument("--neuron-bundle", type=Path, default=None)
     parser.add_argument("--population-size", type=int, default=6)
+    parser.add_argument("--search-generations", type=int, default=2)
+    parser.add_argument("--elite-fraction", type=float, default=0.5)
     parser.add_argument("--refine-starts", type=int, default=2)
     parser.add_argument("--coordinate-rounds", type=int, default=1)
     parser.add_argument("--gradient-steps", type=int, default=0)
@@ -549,6 +558,8 @@ def main() -> int:
         benchmarks=tuple(args.benchmarks),
         fit=FitConfig(
             population_size=args.population_size,
+            search_generations=args.search_generations,
+            elite_fraction=args.elite_fraction,
             refine_starts=args.refine_starts,
             coordinate_rounds=args.coordinate_rounds,
             gradient_steps=args.gradient_steps,

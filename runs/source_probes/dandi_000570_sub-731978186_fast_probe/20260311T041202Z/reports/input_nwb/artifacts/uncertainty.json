@@ -1,0 +1,79 @@
+{
+  "top_family": "adapting_spiker",
+  "parameters": [
+    {
+      "name": "gbar_na_fast_soma",
+      "lower_bound": 20.0,
+      "upper_bound": 240.0,
+      "best_value": 43.965540286172526,
+      "posterior_low": 43.965540286172526,
+      "posterior_high": 43.965540286172526,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_kdr_soma",
+      "lower_bound": 5.0,
+      "upper_bound": 120.0,
+      "best_value": 44.16332231776065,
+      "posterior_low": 44.16332231776065,
+      "posterior_high": 44.16332231776065,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_leak_soma",
+      "lower_bound": 0.05,
+      "upper_bound": 1.5,
+      "best_value": 0.08267044912639031,
+      "posterior_low": 0.08267044912639031,
+      "posterior_high": 0.08267044912639031,
+      "weakly_constrained": false
+    },
+    {
+      "name": "e_leak_mV",
+      "lower_bound": -80.0,
+      "upper_bound": -45.0,
+      "best_value": -56.60110109458408,
+      "posterior_low": -56.60110109458408,
+      "posterior_high": -56.60110109458408,
+      "weakly_constrained": false
+    },
+    {
+      "name": "cm_uF_cm2",
+      "lower_bound": 0.5,
+      "upper_bound": 2.0,
+      "best_value": 1.12348916091224,
+      "posterior_low": 1.12348916091224,
+      "posterior_high": 1.12348916091224,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_m_soma",
+      "lower_bound": 0.001,
+      "upper_bound": 2.0,
+      "best_value": 0.18534021662910166,
+      "posterior_low": 0.18534021662910166,
+      "posterior_high": 0.18534021662910166,
+      "weakly_constrained": false
+    },
+    {
+      "name": "tau_scale_m",
+      "lower_bound": 0.5,
+      "upper_bound": 2.5,
+      "best_value": 0.5,
+      "posterior_low": 0.5,
+      "posterior_high": 0.5,
+      "weakly_constrained": false
+    }
+  ],
+  "posterior_samples": [
+    {
+      "gbar_na_fast_soma": 43.965540286172526,
+      "gbar_kdr_soma": 44.16332231776065,
+      "gbar_leak_soma": 0.08267044912639031,
+      "e_leak_mV": -56.60110109458408,
+      "cm_uF_cm2": 1.12348916091224,
+      "gbar_m_soma": 0.18534021662910166,
+      "tau_scale_m": 0.5
+    }
+  ]
+}

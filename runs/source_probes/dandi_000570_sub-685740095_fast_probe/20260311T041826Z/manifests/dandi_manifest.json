@@ -1,0 +1,11 @@
+{
+  "source": "dandi",
+  "dandiset_id": "000570",
+  "version": "0.230706.1630",
+  "asset_id": "b7f0e6cf-3e40-4809-92b0-639248c27488",
+  "path": "sub-685740095/sub-685740095_ses-685814154_icephys.nwb",
+  "size": 14284553,
+  "api_url": "https://api.dandiarchive.org/api/assets/b7f0e6cf-3e40-4809-92b0-639248c27488/",
+  "download_url": "https://api.dandiarchive.org/api/assets/b7f0e6cf-3e40-4809-92b0-639248c27488/download/",
+  "local_path": "E:\\DEVNEW\\Neuron\\real_data\\dandi_000570\\0.230706.1630\\sub-685740095\\sub-685740095_ses-685814154_icephys.nwb"
+}

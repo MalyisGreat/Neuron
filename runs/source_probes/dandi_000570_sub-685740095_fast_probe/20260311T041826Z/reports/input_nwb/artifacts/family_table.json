@@ -1,0 +1,111 @@
+{
+  "families": [
+    {
+      "rank": 1,
+      "motif_id": "delayed_rebound_burster__pruned__ca_t_ka",
+      "train_total_loss": 142.61369741522745,
+      "holdout_total_loss": 444.27554017186054,
+      "generalization_gap": 301.66184275663306,
+      "retrieval_score": 3.6476515910756864,
+      "ranking_score": 409.5860698803248,
+      "complexity_penalty": 0.05,
+      "complexity_support_score": 0.75,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 1.0,
+        "rebound": 1.0,
+        "adaptation": 0.0,
+        "bursting": 1.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "m",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.016463744608858168,
+        "kdr": 0.34055062885009263,
+        "m": 0.619532131030223,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "moderate",
+      "support_score": 0.7
+    },
+    {
+      "rank": 2,
+      "motif_id": "rebound_spiker__pruned__ca_t",
+      "train_total_loss": 187.67454050282655,
+      "holdout_total_loss": 411.677304080212,
+      "generalization_gap": 224.00276357738548,
+      "retrieval_score": 2.084984497070049,
+      "ranking_score": 452.1801365852804,
+      "complexity_penalty": 0.0,
+      "complexity_support_score": 0.0,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 0.0,
+        "rebound": 0.0,
+        "adaptation": 0.0,
+        "bursting": 0.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "leak"
+      ],
+      "pruned_channels": [],
+      "channel_support": {
+        "na_fast": 0.23340724972827182,
+        "kdr": 0.23795016288615,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "moderate",
+      "support_score": 0.7
+    },
+    {
+      "rank": 3,
+      "motif_id": "delayed_rebound_burster",
+      "train_total_loss": 173.35438955882535,
+      "holdout_total_loss": 563.7668649562245,
+      "generalization_gap": 390.41247539739913,
+      "retrieval_score": 3.7476515910756865,
+      "ranking_score": 452.82126821749216,
+      "complexity_penalty": 0.15000000000000002,
+      "complexity_support_score": 0.75,
+      "complexity_penalty_multiplier": 1.0,
+      "evidence_support": {
+        "delay": 1.0,
+        "rebound": 1.0,
+        "adaptation": 0.0,
+        "bursting": 1.0
+      },
+      "retained_channels": [
+        "na_fast",
+        "kdr",
+        "ka",
+        "m",
+        "ca_t",
+        "leak"
+      ],
+      "pruned_channels": [
+        "ka",
+        "ca_t"
+      ],
+      "channel_support": {
+        "na_fast": 0.1715290964671136,
+        "kdr": 0.1941650344205245,
+        "ka": 0.012156970007940865,
+        "m": 0.3096631038108762,
+        "ca_t": 0.015976236557188862,
+        "leak": 1.0
+      },
+      "weakly_constrained_parameters": [],
+      "confidence_label": "moderate",
+      "support_score": 0.7
+    }
+  ]
+}

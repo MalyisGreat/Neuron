@@ -1,0 +1,59 @@
+{
+  "top_family": "classic_spiker",
+  "parameters": [
+    {
+      "name": "gbar_na_fast_soma",
+      "lower_bound": 20.0,
+      "upper_bound": 240.0,
+      "best_value": 120.0,
+      "posterior_low": 120.0,
+      "posterior_high": 120.0,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_kdr_soma",
+      "lower_bound": 5.0,
+      "upper_bound": 120.0,
+      "best_value": 36.0,
+      "posterior_low": 36.0,
+      "posterior_high": 36.0,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_leak_soma",
+      "lower_bound": 0.05,
+      "upper_bound": 1.5,
+      "best_value": 0.3,
+      "posterior_low": 0.3,
+      "posterior_high": 0.3,
+      "weakly_constrained": false
+    },
+    {
+      "name": "e_leak_mV",
+      "lower_bound": -80.0,
+      "upper_bound": -45.0,
+      "best_value": -54.387,
+      "posterior_low": -54.387,
+      "posterior_high": -54.387,
+      "weakly_constrained": false
+    },
+    {
+      "name": "cm_uF_cm2",
+      "lower_bound": 0.5,
+      "upper_bound": 2.0,
+      "best_value": 1.0,
+      "posterior_low": 1.0,
+      "posterior_high": 1.0,
+      "weakly_constrained": false
+    }
+  ],
+  "posterior_samples": [
+    {
+      "gbar_na_fast_soma": 120.0,
+      "gbar_kdr_soma": 36.0,
+      "gbar_leak_soma": 0.3,
+      "e_leak_mV": -54.387,
+      "cm_uF_cm2": 1.0
+    }
+  ]
+}

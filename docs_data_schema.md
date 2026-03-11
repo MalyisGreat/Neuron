@@ -12,6 +12,7 @@ Use this when `pynwb` is not installed or when you want a lightweight local inte
 ## Sweep object
 
 - `protocol_id`: string
+- `sweep_id`: optional string, recommended when repeated sweeps share the same `protocol_id`
 - `dt_ms`: number
 - `current_units`: string, typically `uA_per_cm2`
 - `current`: array of numbers
@@ -25,5 +26,6 @@ Use this when `pynwb` is not installed or when you want a lightweight local inte
 ## Notes
 
 - `current` and `voltage_mV` must have the same length.
+- Repeated sweeps may share a `protocol_id`, but each sweep should have a unique `sweep_id` if you want repeat-specific artifacts and diagnostics to stay explicit.
 - Include at least one held-out sweep if you want meaningful generalization scoring.
 - Include hyperpolarizing, depolarizing, ramp, and noisy protocols when possible; the pipeline scores protocol adequacy explicitly.

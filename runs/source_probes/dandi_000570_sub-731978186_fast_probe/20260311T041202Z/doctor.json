@@ -1,0 +1,74 @@
+{
+  "runtime_environment": {
+    "cwd": "E:\\DEVNEW\\Neuron",
+    "python_version": "3.13.5",
+    "python_executable": "C:\\Users\\joshj\\miniconda3\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 8,
+    "torch_version": "2.6.0+cu124",
+    "torch_threads": 8,
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2080 SUPER",
+        "total_memory_gib": 8.0
+      }
+    ],
+    "disk_free_gib": 1081.16,
+    "disk_total_gib": 1907.71
+  },
+  "optional_dependencies": [
+    {
+      "name": "pynwb",
+      "available": true,
+      "note": "NWB ingestion"
+    },
+    {
+      "name": "allensdk",
+      "available": false,
+      "note": "Allen Cell Types fetch"
+    },
+    {
+      "name": "neuron",
+      "available": false,
+      "note": "NEURON backend"
+    },
+    {
+      "name": "jaxley",
+      "available": false,
+      "note": "Differentiable Jaxley backend"
+    },
+    {
+      "name": "efel",
+      "available": false,
+      "note": "e-feature extraction"
+    },
+    {
+      "name": "ipfx",
+      "available": false,
+      "note": "Allen spike features and QC"
+    },
+    {
+      "name": "bluepyopt",
+      "available": false,
+      "note": "Baseline evolutionary fitting"
+    },
+    {
+      "name": "bluepyopt.ephys",
+      "available": false,
+      "note": "BluePyOpt ephys helper stack"
+    },
+    {
+      "name": "sbi",
+      "available": false,
+      "note": "Simulation-based inference"
+    }
+  ],
+  "recommended_next_steps": [
+    "Install `allensdk` to fetch Allen Cell Types ephys data and manifests directly.",
+    "Install `neuron` to compile and execute imported NMODL mechanisms and legacy bundles.",
+    "Install `sbi` when you are ready to replace the empirical ensemble with calibrated posterior inference."
+  ]
+}

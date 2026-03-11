@@ -1,0 +1,119 @@
+{
+  "top_family": "rebound_spiker",
+  "parameters": [
+    {
+      "name": "gbar_na_fast_soma",
+      "lower_bound": 20.0,
+      "upper_bound": 240.0,
+      "best_value": 23.37292138397782,
+      "posterior_low": 27.692667227169956,
+      "posterior_high": 240.0,
+      "weakly_constrained": true
+    },
+    {
+      "name": "gbar_kdr_soma",
+      "lower_bound": 5.0,
+      "upper_bound": 120.0,
+      "best_value": 80.65937283410327,
+      "posterior_low": 5.493320229114091,
+      "posterior_high": 67.0198793496833,
+      "weakly_constrained": true
+    },
+    {
+      "name": "gbar_leak_soma",
+      "lower_bound": 0.05,
+      "upper_bound": 1.5,
+      "best_value": 0.8875189874193701,
+      "posterior_low": 0.300622303861422,
+      "posterior_high": 0.8152761156430978,
+      "weakly_constrained": false
+    },
+    {
+      "name": "e_leak_mV",
+      "lower_bound": -80.0,
+      "upper_bound": -45.0,
+      "best_value": -48.91782019509701,
+      "posterior_low": -65.11672865578831,
+      "posterior_high": -51.58081468396003,
+      "weakly_constrained": false
+    },
+    {
+      "name": "cm_uF_cm2",
+      "lower_bound": 0.5,
+      "upper_bound": 2.0,
+      "best_value": 1.266836689098791,
+      "posterior_low": 0.55625,
+      "posterior_high": 1.2649563618960107,
+      "weakly_constrained": false
+    },
+    {
+      "name": "gbar_ca_t_soma",
+      "lower_bound": 0.001,
+      "upper_bound": 6.0,
+      "best_value": 6.0,
+      "posterior_low": 0.4642308331037085,
+      "posterior_high": 6.0,
+      "weakly_constrained": false
+    },
+    {
+      "name": "tau_scale_ca_t",
+      "lower_bound": 0.5,
+      "upper_bound": 2.5,
+      "best_value": 0.8332082734147837,
+      "posterior_low": 0.7043197253922853,
+      "posterior_high": 1.7424104272384227,
+      "weakly_constrained": false
+    },
+    {
+      "name": "vshift_ca_t_mV",
+      "lower_bound": -10.0,
+      "upper_bound": 10.0,
+      "best_value": 0.34103326579985893,
+      "posterior_low": 0.3867161634845922,
+      "posterior_high": 4.786868648551803,
+      "weakly_constrained": false
+    }
+  ],
+  "posterior_samples": [
+    {
+      "gbar_na_fast_soma": 23.37292138397782,
+      "gbar_kdr_soma": 80.65937283410327,
+      "gbar_leak_soma": 0.8875189874193701,
+      "e_leak_mV": -48.91782019509701,
+      "cm_uF_cm2": 1.266836689098791,
+      "gbar_ca_t_soma": 6.0,
+      "tau_scale_ca_t": 0.8332082734147837,
+      "vshift_ca_t_mV": 0.34103326579985893
+    },
+    {
+      "gbar_na_fast_soma": 37.77207419461827,
+      "gbar_kdr_soma": 5.0,
+      "gbar_leak_soma": 0.6467094148317954,
+      "e_leak_mV": -57.794468491307086,
+      "cm_uF_cm2": 0.5,
+      "gbar_ca_t_soma": 0.7061508846677174,
+      "tau_scale_ca_t": 1.6789171178911177,
+      "vshift_ca_t_mV": 0.49330959141563646
+    },
+    {
+      "gbar_na_fast_soma": 240.0,
+      "gbar_kdr_soma": 6.644400763713636,
+      "gbar_leak_soma": 0.5566021995271426,
+      "e_leak_mV": -63.63001679009305,
+      "cm_uF_cm2": 0.6875,
+      "gbar_ca_t_soma": 6.0,
+      "tau_scale_ca_t": 1.7696218455301247,
+      "vshift_ca_t_mV": 5.509570334581021
+    },
+    {
+      "gbar_na_fast_soma": 240.0,
+      "gbar_kdr_soma": 35.19439455270334,
+      "gbar_leak_soma": 0.19091663429039887,
+      "e_leak_mV": -65.75389088394341,
+      "cm_uF_cm2": 1.2605689317561897,
+      "gbar_ca_t_soma": 0.36055081100484754,
+      "tau_scale_ca_t": 0.649081776239786,
+      "vshift_ca_t_mV": 3.1005647144836246
+    }
+  ]
+}

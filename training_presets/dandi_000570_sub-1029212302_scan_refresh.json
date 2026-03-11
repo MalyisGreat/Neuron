@@ -1,0 +1,63 @@
+{
+  "name": "dandi_000570_sub-1029212302_scan_refresh",
+  "description": "Refreshed real public-cell benchmark preset using the latest local public-source scan sweep panel for DANDI 000570 sub-1029212302.",
+  "output_root": "runs/prepared_training/dandi_000570_sub-1029212302_scan_refresh",
+  "benchmarks": [],
+  "include_tests": false,
+  "fit": {
+    "population_size": 8,
+    "search_generations": 4,
+    "elite_fraction": 0.5,
+    "refine_starts": 3,
+    "coordinate_rounds": 1,
+    "gradient_steps": 0,
+    "learning_rate": 0.08,
+    "internal_validation_weight": 0.75,
+    "use_passive_seed": true,
+    "complexity_penalty_base": 0.05,
+    "evidence_complexity_discount": 0.35,
+    "loss_weights": {
+      "waveform": 1.0,
+      "spike_timing": 2.2,
+      "feature": 3.5,
+      "subthreshold": 1.0,
+      "derivative": 0.15,
+      "alignment": 0.45,
+      "sparsity": 0.5,
+      "pathology": 1.5
+    },
+    "seed": 0
+  },
+  "shortlist_size": 7,
+  "retrieval_diversity_bonus": 0.25,
+  "top_k": 3,
+  "adaptive_refit_top_n": 3,
+  "adaptive_refit_score_tolerance": 0.75,
+  "adaptive_refit_population_size": 12,
+  "adaptive_refit_refine_starts": 4,
+  "adaptive_refit_coordinate_rounds": 2,
+  "dandi_dandiset_id": "000570",
+  "dandi_version": "0.230706.1630",
+  "dandi_asset_path": "sub-1029212302/sub-1029212302_ses-1030953959_icephys.nwb",
+  "dandi_download_dir": "real_data/dandi_000570",
+  "dandi_max_size_bytes": 50000000,
+  "nwb_sweep_numbers": [
+    44,
+    45,
+    23,
+    37
+  ],
+  "nwb_holdout_protocol_ids": [
+    "37"
+  ],
+  "nwb_max_sweeps": null,
+  "nwb_downsample_factor": 10,
+  "nwb_current_scale_grid": [
+    0.008,
+    0.01,
+    0.012,
+    0.014
+  ],
+  "nwb_auto_holdout_count": 0,
+  "modeldb_query": null
+}

@@ -97,6 +97,38 @@ def default_long_benchmark_scenarios() -> tuple[LongBenchmarkScenario, ...]:
             seed_override=(0,),
             description="Harder real public cell used to test cross-cell stability and the delayed-spiker adaptive refit path.",
         ),
+        LongBenchmarkScenario(
+            scenario_id="public_dandi_scan_refresh_cell",
+            label="Public DANDI scan refresh cell",
+            source_kind="preset",
+            preset_path=training_presets / "dandi_000570_sub-1029212302_scan_refresh.json",
+            seed_override=(0,),
+            description="Refreshed real benchmark for the original public ready cell using the latest scan-derived sweep panel.",
+        ),
+        LongBenchmarkScenario(
+            scenario_id="public_dandi_top_scan_cell",
+            label="Public DANDI top scan cell",
+            source_kind="preset",
+            preset_path=training_presets / "dandi_000570_sub-685740095_scan_ready.json",
+            seed_override=(0,),
+            description="Highest-priority real public cell from the local DANDI scan, promoted into the maintained benchmark panel.",
+        ),
+        LongBenchmarkScenario(
+            scenario_id="public_dandi_fast_spiker_cell",
+            label="Public DANDI fast spiker cell",
+            source_kind="preset",
+            preset_path=training_presets / "dandi_000570_sub-731978186_scan_ready.json",
+            seed_override=(0,),
+            description="Real public fast-spiking candidate used to test family ranking on a sharper-spiking public cell.",
+        ),
+        LongBenchmarkScenario(
+            scenario_id="public_dandi_balanced_spiker_cell",
+            label="Public DANDI balanced spiker cell",
+            source_kind="preset",
+            preset_path=training_presets / "dandi_000570_sub-643488707_scan_ready.json",
+            seed_override=(0,),
+            description="Real public spiking cell added from the scan panel to improve cross-cell benchmark diversity.",
+        ),
     )
 
 

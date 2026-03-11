@@ -30,6 +30,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-sweeps", type=int, default=4)
     parser.add_argument("--downsample-factor", type=int, default=10)
     parser.add_argument("--current-scale", type=float, default=1.0)
+    parser.add_argument("--export-presets-dir", type=Path, default=None)
+    parser.add_argument("--export-top-k", type=int, default=0)
+    parser.add_argument("--preset-output-root", type=Path, default=None)
     return parser
 
 
@@ -42,6 +45,9 @@ def main() -> int:
             max_sweeps=args.max_sweeps,
             downsample_factor=args.downsample_factor,
             current_scale=args.current_scale,
+            export_presets_dir=args.export_presets_dir,
+            export_top_k=args.export_top_k,
+            preset_output_root=args.preset_output_root,
         )
     )
     print(json.dumps(summary, indent=2))

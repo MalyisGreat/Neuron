@@ -1,0 +1,87 @@
+[
+  {
+    "subject_id": "sub-1029212302",
+    "top_family": "adapting_spiker",
+    "train_loss": 0.49842336126960896,
+    "holdout_loss": 20.073130616688648,
+    "generalization_gap": 19.57470725541904,
+    "confidence_label": "moderate",
+    "confidence_score": 0.5,
+    "train_protocol_ids": [
+      "sweep_23",
+      "sweep_44",
+      "sweep_45"
+    ],
+    "holdout_protocol_ids": [
+      "sweep_37"
+    ]
+  },
+  {
+    "subject_id": "sub-665691251",
+    "top_family": "rebound_spiker",
+    "train_loss": 159.15193537309992,
+    "holdout_loss": 78.07342037498238,
+    "generalization_gap": 0.0,
+    "confidence_label": "high",
+    "confidence_score": 1.0,
+    "train_protocol_ids": [
+      "sweep_5",
+      "sweep_10",
+      "sweep_15"
+    ],
+    "holdout_protocol_ids": [
+      "sweep_4"
+    ]
+  },
+  {
+    "subject_id": "sub-643488707",
+    "top_family": "delayed_spiker",
+    "train_loss": 168.95807835107993,
+    "holdout_loss": 91.24251711518198,
+    "generalization_gap": 0.0,
+    "confidence_label": "high",
+    "confidence_score": 1.0,
+    "train_protocol_ids": [
+      "sweep_5",
+      "sweep_8",
+      "sweep_14"
+    ],
+    "holdout_protocol_ids": [
+      "sweep_4"
+    ]
+  },
+  {
+    "subject_id": "sub-685740095",
+    "top_family": "delayed_rebound_burster",
+    "train_loss": 166.09391831659102,
+    "holdout_loss": 451.9166657001613,
+    "generalization_gap": 285.82274738357023,
+    "confidence_label": "moderate",
+    "confidence_score": 0.7,
+    "train_protocol_ids": [
+      "sweep_4",
+      "sweep_5",
+      "sweep_23"
+    ],
+    "holdout_protocol_ids": [
+      "sweep_17"
+    ]
+  },
+  {
+    "subject_id": "sub-731978186",
+    "top_family": "delayed_rebound_spiker",
+    "train_loss": 260.0043559334613,
+    "holdout_loss": 305.4194998225451,
+    "generalization_gap": 45.41514388908382,
+    "confidence_label": "moderate",
+    "confidence_score": 0.7,
+    "train_protocol_ids": [
+      "sweep_4",
+      "sweep_15",
+      "sweep_21"
+    ],
+    "holdout_protocol_ids": [
+      "sweep_14"
+    ]
+  }
+]

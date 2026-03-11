@@ -1,0 +1,20 @@
+{
+  "tonic_spiker_protocol_adequacy": 0.95,
+  "tonic_spiker_confidence_score": 1.0,
+  "tonic_spiker_top1_correct": 1.0,
+  "tonic_spiker_holdout_loss": 0.04315,
+  "tonic_spiker_runtime_s": 9.484335,
+  "adapting_spiker_protocol_adequacy": 0.95,
+  "adapting_spiker_confidence_score": 1.0,
+  "adapting_spiker_top1_correct": 1.0,
+  "adapting_spiker_holdout_loss": 0.04319,
+  "adapting_spiker_runtime_s": 10.176312,
+  "rebound_burster_protocol_adequacy": 0.95,
+  "rebound_burster_confidence_score": 1.0,
+  "rebound_burster_top1_correct": 1.0,
+  "rebound_burster_holdout_loss": 0.04364,
+  "rebound_burster_runtime_s": 9.176593,
+  "top1_accuracy": 1.0,
+  "mean_holdout_loss": 0.043327,
+  "total_runtime_s": 29.8434
+}

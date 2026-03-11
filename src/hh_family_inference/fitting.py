@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import math
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Mapping
@@ -18,6 +19,8 @@ from .passive import estimate_passive_parameters
 @dataclass(frozen=True)
 class FitConfig:
     population_size: int = 4
+    search_generations: int = 2
+    elite_fraction: float = 0.5
     refine_starts: int = 1
     coordinate_rounds: int = 0
     coordinate_step_scale: float = 0.25
@@ -25,7 +28,7 @@ class FitConfig:
     learning_rate: float = 0.08
     bootstrap_fraction: float = 0.8
     ensemble_size: int = 4
-    heldout_weight: float = 1.0
+    heldout_weight: float = 0.0
     internal_validation_weight: float = 0.75
     loss_weights: LossWeights = field(default_factory=LossWeights)
     enable_pruning: bool = True
@@ -60,19 +63,21 @@ class FittedMotifFamily:
 @dataclass(frozen=True)
 class _SeedCandidate:
     parameters: Mapping[str, float]
+    raw_vector: np.ndarray
     seed_score: float
-    bootstrap_protocol_ids: tuple[str, ...]
+    bootstrap_sweep_ids: tuple[str, ...]
 
 
 @dataclass(frozen=True)
 class _RefinedCandidate:
     parameters: Mapping[str, float]
     subset_breakdown: LossBreakdown
+    internal_validation_breakdown: LossBreakdown
     train_breakdown: LossBreakdown
     holdout_breakdown: LossBreakdown
     ranking_score: float
     internal_validation_gap: float
-    bootstrap_protocol_ids: tuple[str, ...]
+    bootstrap_sweep_ids: tuple[str, ...]
     diagnostics: Mapping[str, float]
 
 
@@ -155,7 +160,7 @@ class MotifFamilyFitter:
         holdout_sweeps = dataset.holdout_sweeps()
         rng = np.random.default_rng(self._config.seed)
         target_features = {
-            sweep.protocol.protocol_id: extract_sweep_features(sweep)
+            sweep.key: extract_sweep_features(sweep)
             for sweep in dataset.sweeps
         }
         self._emit_progress(
@@ -171,13 +176,13 @@ class MotifFamilyFitter:
         )
 
         default_seed = {spec.name: spec.default for spec in codec.specs}
-        seed_candidates = [self._score_seed(default_seed, model_ir, training_sweeps, rng, target_features)]
+        candidate_parameters = [default_seed]
         if self._config.use_passive_seed:
             passive_estimate = estimate_passive_parameters(training_sweeps, codec.specs)
             if passive_estimate is not None:
                 if _passive_seed_is_reliable(passive_estimate.parameters, codec.specs):
                     passive_seed = {**default_seed, **passive_estimate.parameters}
-                    seed_candidates.append(self._score_seed(passive_seed, model_ir, training_sweeps, rng, target_features))
+                    candidate_parameters.append(passive_seed)
                     self._emit_progress(
                         "passive_seed_estimated",
                         dataset_id=dataset.cell_id,
@@ -195,8 +200,9 @@ class MotifFamilyFitter:
                         source_protocol_ids=list(passive_estimate.source_protocol_ids),
                         passive_parameters=passive_estimate.parameters,
                     )
-        for _ in range(max(0, self._config.population_size - 1)):
-            seed_candidates.append(self._score_seed(codec.sample_parameters(rng), model_ir, training_sweeps, rng, target_features))
+        for _ in range(max(0, self._config.population_size - len(candidate_parameters))):
+            candidate_parameters.append(codec.sample_parameters(rng))
+        seed_candidates = self._search_seed_population(codec, candidate_parameters, model_ir, training_sweeps, rng, target_features)
         seed_candidates.sort(key=lambda item: item.seed_score)
         self._emit_progress(
             "family_seed_search_completed",
@@ -214,7 +220,7 @@ class MotifFamilyFitter:
                 motif_id=motif.motif_id,
                 search_seed=self._config.seed,
                 refine_index=index,
-                bootstrap_protocol_ids=list(candidate.bootstrap_protocol_ids),
+                bootstrap_sweep_ids=list(candidate.bootstrap_sweep_ids),
                 seed_score=float(candidate.seed_score),
             )
             refined_candidate = self._refine_candidate(
@@ -352,12 +358,51 @@ class MotifFamilyFitter:
         if len(sweeps) <= 1:
             return sweeps
         count = max(1, int(round(len(sweeps) * self._config.bootstrap_fraction)))
-        indices = rng.choice(len(sweeps), size=count, replace=True)
+        count = min(count, len(sweeps) - 1)
+        indices = rng.choice(len(sweeps), size=count, replace=False)
         return tuple(sweeps[int(index)] for index in indices)
+
+    def _search_seed_population(
+        self,
+        codec: ParameterCodec,
+        initial_parameters: list[Mapping[str, float]],
+        model_ir: CellModelIR,
+        training_sweeps: tuple[SweepRecording, ...],
+        rng: np.random.Generator,
+        target_features: Mapping[str, SweepFeatures],
+    ) -> list[_SeedCandidate]:
+        candidates = [
+            self._score_seed(parameters, codec.encode(parameters), model_ir, training_sweeps, rng, target_features)
+            for parameters in initial_parameters
+        ]
+        if self._config.search_generations <= 1 or self._config.population_size <= 1:
+            return candidates
+        for generation in range(1, self._config.search_generations):
+            candidates.sort(key=lambda item: item.seed_score)
+            elite_count = max(2, int(round(max(2, self._config.population_size) * self._config.elite_fraction)))
+            elite_count = min(elite_count, len(candidates))
+            elite_vectors = np.stack([candidate.raw_vector for candidate in candidates[:elite_count]], axis=0)
+            mean = np.mean(elite_vectors, axis=0)
+            std = np.maximum(np.std(elite_vectors, axis=0), 0.35)
+            new_candidates = []
+            for _ in range(self._config.population_size):
+                raw_vector = rng.normal(mean, std)
+                parameters = codec.decode_numpy(raw_vector)
+                new_candidates.append(self._score_seed(parameters, raw_vector, model_ir, training_sweeps, rng, target_features))
+            candidates.extend(new_candidates)
+            self._emit_progress(
+                "family_seed_generation_completed",
+                generation=generation,
+                candidate_count=len(candidates),
+                elite_count=elite_count,
+                best_seed_score=float(min(candidate.seed_score for candidate in candidates)),
+            )
+        return candidates
 
     def _score_seed(
         self,
         parameters: Mapping[str, float],
+        raw_vector: np.ndarray,
         model_ir: CellModelIR,
         training_sweeps: tuple[SweepRecording, ...],
         rng: np.random.Generator,
@@ -367,8 +412,9 @@ class MotifFamilyFitter:
         breakdown, _ = self._evaluate_parameters(parameters, model_ir, subset, (), target_features)
         return _SeedCandidate(
             parameters=dict(parameters),
+            raw_vector=np.asarray(raw_vector, dtype=np.float64),
             seed_score=float(breakdown.total),
-            bootstrap_protocol_ids=tuple(sweep.protocol.protocol_id for sweep in subset),
+            bootstrap_sweep_ids=tuple(sweep.key for sweep in subset),
         )
 
     def _refine_candidate(
@@ -381,10 +427,19 @@ class MotifFamilyFitter:
         holdout_sweeps: tuple[SweepRecording, ...],
         target_features: Mapping[str, SweepFeatures],
     ) -> _RefinedCandidate:
-        train_lookup = {sweep.protocol.protocol_id: sweep for sweep in training_sweeps}
-        subset = tuple(train_lookup[protocol_id] for protocol_id in seed_candidate.bootstrap_protocol_ids if protocol_id in train_lookup)
+        train_lookup = {sweep.key: sweep for sweep in training_sweeps}
+        subset = tuple(train_lookup[sweep_id] for sweep_id in seed_candidate.bootstrap_sweep_ids if sweep_id in train_lookup)
         subset = subset or training_sweeps
+        subset_ids = {sweep.key for sweep in subset}
+        internal_validation_sweeps = tuple(sweep for sweep in training_sweeps if sweep.key not in subset_ids)
         refined_parameters = self._coordinate_refine(seed_candidate.parameters, codec.specs, model_ir, subset, target_features)
+        best_subset_breakdown, _ = self._evaluate_parameters(
+            refined_parameters,
+            model_ir,
+            subset,
+            (),
+            target_features,
+        )
         if self._config.gradient_steps > 0:
             raw = torch.tensor(codec.encode(refined_parameters), dtype=torch.float32, requires_grad=True)
             optimizer = torch.optim.Adam([raw], lr=self._config.learning_rate)
@@ -395,11 +450,28 @@ class MotifFamilyFitter:
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_([raw], max_norm=5.0)
                 optimizer.step()
-            refined_parameters = codec.decode_numpy(raw.detach().cpu().numpy())
+            gradient_parameters = codec.decode_numpy(raw.detach().cpu().numpy())
+            gradient_subset_breakdown, _ = self._evaluate_parameters(
+                gradient_parameters,
+                model_ir,
+                subset,
+                (),
+                target_features,
+            )
+            if gradient_subset_breakdown.total <= best_subset_breakdown.total:
+                refined_parameters = gradient_parameters
+                best_subset_breakdown = gradient_subset_breakdown
         subset_breakdown, _ = self._evaluate_parameters(
             refined_parameters,
             model_ir,
             subset,
+            (),
+            target_features,
+        )
+        internal_validation_breakdown, _ = self._evaluate_parameters(
+            refined_parameters,
+            model_ir,
+            internal_validation_sweeps,
             (),
             target_features,
         )
@@ -410,30 +482,33 @@ class MotifFamilyFitter:
             holdout_sweeps,
             target_features,
         )
-        internal_validation_gap = max(0.0, train_breakdown.total - subset_breakdown.total)
+        internal_validation_gap = max(0.0, internal_validation_breakdown.total - subset_breakdown.total)
         complexity_penalty, complexity_support_score, complexity_penalty_multiplier, support_by_tag = (
             self._complexity_penalty(motif, model_ir, training_sweeps, target_features)
         )
         ranking_score = (
             train_breakdown.total
-            + self._config.internal_validation_weight * internal_validation_gap
+            + self._config.internal_validation_weight * internal_validation_breakdown.total
+            + self._config.heldout_weight * holdout_breakdown.total
             + complexity_penalty
         )
         diagnostics = {
             "complexity_penalty": float(complexity_penalty),
             "complexity_support_score": float(complexity_support_score),
             "complexity_penalty_multiplier": float(complexity_penalty_multiplier),
+            "internal_validation_total": float(internal_validation_breakdown.total),
         }
         for tag, support in support_by_tag.items():
             diagnostics[f"evidence_support_{tag}"] = float(support)
         return _RefinedCandidate(
             parameters=refined_parameters,
             subset_breakdown=subset_breakdown,
+            internal_validation_breakdown=internal_validation_breakdown,
             train_breakdown=train_breakdown,
             holdout_breakdown=holdout_breakdown,
             ranking_score=float(ranking_score),
             internal_validation_gap=float(internal_validation_gap),
-            bootstrap_protocol_ids=seed_candidate.bootstrap_protocol_ids,
+            bootstrap_sweep_ids=seed_candidate.bootstrap_sweep_ids,
             diagnostics=diagnostics,
         )
 
@@ -533,21 +608,44 @@ class MotifFamilyFitter:
         sweeps: tuple[SweepRecording, ...],
     ) -> torch.Tensor:
         total = torch.tensor(0.0, dtype=torch.float32)
+        weights = self._config.loss_weights
         for sweep in sweeps:
             prediction, _ = self._backend.simulate_torch(model_ir, decoded_parameters, sweep.protocol, record_states=False)
             target = torch.as_tensor(sweep.voltage_mV, dtype=prediction.dtype)
             waveform = F.smooth_l1_loss(prediction, target, beta=5.0)
+            prediction_dvdt = torch.diff(prediction) / max(1e-6, float(sweep.protocol.dt_ms))
+            target_dvdt = torch.diff(target) / max(1e-6, float(sweep.protocol.dt_ms))
+            derivative = F.smooth_l1_loss(
+                prediction_dvdt,
+                target_dvdt,
+                beta=20.0,
+            )
+            mask = np.ones(target.shape[0], dtype=bool)
             active_window = sweep.protocol.active_window()
-            subthreshold = torch.tensor(0.0, dtype=prediction.dtype)
             if active_window is not None:
                 start, stop = active_window
-                subthreshold = F.smooth_l1_loss(prediction[start:stop], target[start:stop], beta=3.0)
-            total = total + waveform + 0.5 * subthreshold
+                mask[:] = False
+                mask[start:stop] = True
+            target_events = detect_spike_events(sweep.voltage_mV, sweep.protocol.dt_ms)
+            exclusion = int(round(2.5 / max(1e-6, sweep.protocol.dt_ms)))
+            for event in target_events:
+                left = max(0, event.threshold_index - exclusion)
+                right = min(target.shape[0], (event.fast_trough_index or event.peak_index) + exclusion)
+                mask[left:right] = False
+            mask_tensor = torch.as_tensor(mask, dtype=torch.bool, device=prediction.device)
+            subthreshold = torch.tensor(0.0, dtype=prediction.dtype, device=prediction.device)
+            if torch.any(mask_tensor):
+                subthreshold = F.smooth_l1_loss(prediction[mask_tensor], target[mask_tensor], beta=3.0)
+            total = total + (
+                weights.waveform * waveform
+                + weights.derivative * derivative
+                + weights.subthreshold * subthreshold
+            )
         sparsity = torch.tensor(0.0, dtype=total.dtype)
         for name, value in decoded_parameters.items():
             if name.startswith("gbar_"):
                 sparsity = sparsity + torch.clamp(value / 50.0, max=1.0)
-        return total / max(1, len(sweeps)) + 0.05 * sparsity
+        return total / max(1, len(sweeps)) + weights.sparsity * 0.05 * sparsity
 
     def _evaluate_parameters(
         self,
@@ -566,7 +664,7 @@ class MotifFamilyFitter:
                     sweep,
                     prediction_voltage,
                     parameters,
-                    target_features=target_features.get(sweep.protocol.protocol_id),
+                    target_features=target_features.get(sweep.key),
                     weights=self._config.loss_weights,
                 )
             )
@@ -577,7 +675,7 @@ class MotifFamilyFitter:
                 sweep,
                 prediction_voltage,
                 parameters,
-                target_features=target_features.get(sweep.protocol.protocol_id),
+                target_features=target_features.get(sweep.key),
                 weights=self._config.loss_weights,
             )
             holdout_breakdowns.append(replace(breakdown, heldout=breakdown.total))
@@ -592,13 +690,12 @@ class MotifFamilyFitter:
         parameters: Mapping[str, float],
         protocol,
     ) -> np.ndarray:
+        current_digest = hashlib.blake2b(np.asarray(protocol.current, dtype=np.float64).tobytes(), digest_size=16).hexdigest()
         protocol_signature = (
             protocol.protocol_id,
             int(protocol.current.shape[0]),
             round(float(protocol.dt_ms), 8),
-            round(float(np.min(protocol.current)), 8),
-            round(float(np.max(protocol.current)), 8),
-            round(float(np.mean(protocol.current)), 8),
+            current_digest,
         )
         cache_key = (model_ir.model_id, parameter_key, protocol_signature)
         if cache_key not in self._simulation_cache:
@@ -653,7 +750,7 @@ def _motif_evidence_support(
     sweeps: tuple[SweepRecording, ...],
     target_features: Mapping[str, SweepFeatures],
 ) -> dict[str, float]:
-    feature_rows = [target_features.get(sweep.protocol.protocol_id) for sweep in sweeps]
+    feature_rows = [target_features.get(sweep.key) for sweep in sweeps]
     rows = [features for features in feature_rows if features is not None]
     if not rows:
         return {"delay": 0.0, "rebound": 0.0, "adaptation": 0.0, "bursting": 0.0}

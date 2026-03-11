@@ -1,0 +1,132 @@
+{
+  "series": [
+    {
+      "role": "target",
+      "protocol_id": "sweep_4",
+      "time_key": "time__sweep_4",
+      "current_key": "current__sweep_4",
+      "voltage_key": "target_voltage__sweep_4",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_4",
+      "family_rank": 1,
+      "motif_id": "delayed_rebound_burster__pruned__ca_t_ka",
+      "voltage_key": "pred_rank1__delayed_rebound_burster__pruned__ca_t_ka__sweep_4",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_4",
+      "family_rank": 2,
+      "motif_id": "rebound_spiker__pruned__ca_t",
+      "voltage_key": "pred_rank2__rebound_spiker__pruned__ca_t__sweep_4",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_4",
+      "family_rank": 3,
+      "motif_id": "delayed_rebound_burster",
+      "voltage_key": "pred_rank3__delayed_rebound_burster__sweep_4",
+      "holdout": false
+    },
+    {
+      "role": "target",
+      "protocol_id": "sweep_5",
+      "time_key": "time__sweep_5",
+      "current_key": "current__sweep_5",
+      "voltage_key": "target_voltage__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_5",
+      "family_rank": 1,
+      "motif_id": "delayed_rebound_burster__pruned__ca_t_ka",
+      "voltage_key": "pred_rank1__delayed_rebound_burster__pruned__ca_t_ka__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_5",
+      "family_rank": 2,
+      "motif_id": "rebound_spiker__pruned__ca_t",
+      "voltage_key": "pred_rank2__rebound_spiker__pruned__ca_t__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_5",
+      "family_rank": 3,
+      "motif_id": "delayed_rebound_burster",
+      "voltage_key": "pred_rank3__delayed_rebound_burster__sweep_5",
+      "holdout": false
+    },
+    {
+      "role": "target",
+      "protocol_id": "sweep_17",
+      "time_key": "time__sweep_17",
+      "current_key": "current__sweep_17",
+      "voltage_key": "target_voltage__sweep_17",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_17",
+      "family_rank": 1,
+      "motif_id": "delayed_rebound_burster__pruned__ca_t_ka",
+      "voltage_key": "pred_rank1__delayed_rebound_burster__pruned__ca_t_ka__sweep_17",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_17",
+      "family_rank": 2,
+      "motif_id": "rebound_spiker__pruned__ca_t",
+      "voltage_key": "pred_rank2__rebound_spiker__pruned__ca_t__sweep_17",
+      "holdout": true
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_17",
+      "family_rank": 3,
+      "motif_id": "delayed_rebound_burster",
+      "voltage_key": "pred_rank3__delayed_rebound_burster__sweep_17",
+      "holdout": true
+    },
+    {
+      "role": "target",
+      "protocol_id": "sweep_23",
+      "time_key": "time__sweep_23",
+      "current_key": "current__sweep_23",
+      "voltage_key": "target_voltage__sweep_23",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_23",
+      "family_rank": 1,
+      "motif_id": "delayed_rebound_burster__pruned__ca_t_ka",
+      "voltage_key": "pred_rank1__delayed_rebound_burster__pruned__ca_t_ka__sweep_23",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_23",
+      "family_rank": 2,
+      "motif_id": "rebound_spiker__pruned__ca_t",
+      "voltage_key": "pred_rank2__rebound_spiker__pruned__ca_t__sweep_23",
+      "holdout": false
+    },
+    {
+      "role": "prediction",
+      "protocol_id": "sweep_23",
+      "family_rank": 3,
+      "motif_id": "delayed_rebound_burster",
+      "voltage_key": "pred_rank3__delayed_rebound_burster__sweep_23",
+      "holdout": false
+    }
+  ]
+}
